@@ -1425,6 +1425,12 @@ header h1 {
     font-size: 0.82em;
     font-weight: 700;
     text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.planning-real-series {
+    color: var(--danger-color);
+    font-weight: 700;
 }
 
 .planning-real-pace {
@@ -1451,6 +1457,12 @@ header h1 {
 
 .planning-real-elev-sep {
     color: var(--text-secondary);
+}
+
+.planning-real-elev-km {
+    color: #a855f7;
+    font-size: 0.86em;
+    font-weight: 700;
 }
 
 .planning-real-sum .planning-real-km {

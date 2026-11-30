@@ -1,7 +1,8 @@
 {
-  "version": "1.3.54",
-  "buildDate": "2026-11-16",
+  "version": "1.3.55",
+  "buildDate": "2026-11-30",
   "changelog": [
+    "Historial y tabla real: desnivel por km; las series muestran su nota en la misma línea",
     "Galería: la música se pausa al abrir un vídeo",
     "Galería: el botón omite el recuento cuando es 0",
     "Galería: el botón muestra el recuento y queda inactivo si no hay imágenes",

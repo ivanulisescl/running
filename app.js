@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.54'; // Versión actual de la app
+let currentAppVersion = '1.3.55'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -3700,6 +3700,10 @@ function renderSessions() {
         const paceMin = Math.floor(paceMinPerKm);
         const paceSec = Math.round((paceMinPerKm - paceMin) * 60);
         const pace = `${paceMin}:${String(paceSec).padStart(2, '0')}`;
+        const distanceKm = Number(session.distance) || 0;
+        const elevationPerKm = distanceKm > 0 && elevationGain > 0
+            ? Math.round(elevationGain / distanceKm)
+            : 0;
         return `
             <div class="session-item">
                 <div class="session-header">
@@ -3733,6 +3737,12 @@ function renderSessions() {
                             ${session.elevationGain > 0 && session.elevationLoss > 0 ? ' / ' : ''}
                             ${session.elevationLoss > 0 ? `-${session.elevationLoss}m` : ''}
                         </span>
+                    </div>
+                    ` : ''}
+                    ${elevationPerKm > 0 ? `
+                    <div class="session-detail">
+                        <span class="session-detail-label">Desnivel/km</span>
+                        <span class="session-detail-value">${elevationPerKm} m/km</span>
                     </div>
                     ` : ''}
                     ${(session.equipo || '').trim() ? `
@@ -4863,8 +4873,10 @@ function renderPlanning() {
             const mins = getSessionMinutesValue(s);
             const pace = getSessionPaceShort(s);
             const type = normalizePlanningSessionType(s.type || 'entrenamiento');
-            const up = Number(s.elevationGain) || 0;
-            const down = Number(s.elevationLoss) || 0;
+            const up = Math.round(Number(s.elevationGain) || 0);
+            const down = Math.round(Number(s.elevationLoss) || 0);
+            const elevPerKm = km > 0 && up > 0 ? Math.round(up / km) : 0;
+            const seriesNote = type === 'series' ? String(s.notes || '').trim() : '';
             weekKm += km;
             if (mins && Number.isFinite(mins)) weekMinutes += mins;
             weekUp += up;
@@ -4873,14 +4885,15 @@ function renderPlanning() {
                 <td>
                     <div class="planning-real-cell">
                         <div class="planning-real-km">${escapeHtml(km.toFixed(1))} km</div>
-                        <div class="planning-real-type">${escapeHtml(type)}</div>
+                        <div class="planning-real-type">${escapeHtml(type)}${seriesNote ? ` <span class="planning-real-series">${escapeHtml(seriesNote)}</span>` : ''}</div>
                         <div class="planning-real-time">${escapeHtml(getSessionTimeDisplay(s))}</div>
                         <div class="planning-real-pace">${pace ? escapeHtml(pace) : '—'}</div>
                         <div class="planning-real-elev">
-                            <span class="planning-real-elev-up">+${escapeHtml(String(Math.round(up)))} m</span>
+                            <span class="planning-real-elev-up">+${escapeHtml(String(up))} m</span>
                             <span class="planning-real-elev-sep">|</span>
-                            <span class="planning-real-elev-down">-${escapeHtml(String(Math.round(down)))} m</span>
+                            <span class="planning-real-elev-down">-${escapeHtml(String(down))} m</span>
                         </div>
+                        ${elevPerKm > 0 ? `<div class="planning-real-elev-km">${elevPerKm} m/km</div>` : ''}
                     </div>
                 </td>
             `;
@@ -4898,6 +4911,9 @@ function renderPlanning() {
                 return `${mm}:${String(ss).padStart(2, '0')}`;
             })()
             : '—';
+        const weekUpRounded = Math.round(weekUp);
+        const weekDownRounded = Math.round(weekDown);
+        const weekElevPerKm = weekKm > 0 && weekUpRounded > 0 ? Math.round(weekUpRounded / weekKm) : 0;
         return `
             <tr>
                 <td class="planning-real-weekno">${w.weekIndex}</td>
@@ -4909,10 +4925,11 @@ function renderPlanning() {
                         <div class="planning-real-time">${escapeHtml(weekTime)}</div>
                         <div class="planning-real-pace">${escapeHtml(weekPace)}</div>
                         <div class="planning-real-elev">
-                            <span class="planning-real-elev-up">+${escapeHtml(String(Math.round(weekUp)))} m</span>
+                            <span class="planning-real-elev-up">+${escapeHtml(String(weekUpRounded))} m</span>
                             <span class="planning-real-elev-sep">|</span>
-                            <span class="planning-real-elev-down">-${escapeHtml(String(Math.round(weekDown)))} m</span>
+                            <span class="planning-real-elev-down">-${escapeHtml(String(weekDownRounded))} m</span>
                         </div>
+                        ${weekElevPerKm > 0 ? `<div class="planning-real-elev-km">${weekElevPerKm} m/km</div>` : ''}
                     </div>
                 </td>
             </tr>
