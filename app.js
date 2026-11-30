@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.55'; // Versión actual de la app
+let currentAppVersion = '1.3.56'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -4861,6 +4861,7 @@ function renderPlanning() {
     const realHeaderCells = Array.from({ length: daysPerWeek }, (_, i) => `<th scope="col">Día ${i + 1}</th>`).join('');
     const realRows = weeks.map(w => {
         let weekKm = 0;
+        let weekSessions = 0;
         let weekMinutes = 0;
         let weekUp = 0;
         let weekDown = 0;
@@ -4877,15 +4878,19 @@ function renderPlanning() {
             const down = Math.round(Number(s.elevationLoss) || 0);
             const elevPerKm = km > 0 && up > 0 ? Math.round(up / km) : 0;
             const seriesNote = type === 'series' ? String(s.notes || '').trim() : '';
+            const typeLine = type === 'series'
+                ? (seriesNote ? `<div class="planning-real-type"><span class="planning-real-series">${escapeHtml(seriesNote)}</span></div>` : '')
+                : `<div class="planning-real-type">${escapeHtml(type)}</div>`;
             weekKm += km;
+            weekSessions += 1;
             if (mins && Number.isFinite(mins)) weekMinutes += mins;
             weekUp += up;
             weekDown += down;
             return `
                 <td>
                     <div class="planning-real-cell">
-                        <div class="planning-real-km">${escapeHtml(km.toFixed(1))} km</div>
-                        <div class="planning-real-type">${escapeHtml(type)}${seriesNote ? ` <span class="planning-real-series">${escapeHtml(seriesNote)}</span>` : ''}</div>
+                        <div class="planning-real-km">${escapeHtml(km.toFixed(1))} <span class="planning-real-km-unit">km</span></div>
+                        ${typeLine}
                         <div class="planning-real-time">${escapeHtml(getSessionTimeDisplay(s))}</div>
                         <div class="planning-real-pace">${pace ? escapeHtml(pace) : '—'}</div>
                         <div class="planning-real-elev">
@@ -4921,7 +4926,8 @@ function renderPlanning() {
                 ${dayCells}
                 <td>
                     <div class="planning-real-cell planning-real-sum">
-                        <div class="planning-real-km">${escapeHtml(weekKm.toFixed(1))} km</div>
+                        <div class="planning-real-km">${escapeHtml(weekKm.toFixed(1))} <span class="planning-real-km-unit">km</span></div>
+                        <div class="planning-real-sessions">${weekSessions} ${weekSessions === 1 ? 'sesión' : 'sesiones'}</div>
                         <div class="planning-real-time">${escapeHtml(weekTime)}</div>
                         <div class="planning-real-pace">${escapeHtml(weekPace)}</div>
                         <div class="planning-real-elev">
@@ -4944,7 +4950,7 @@ function renderPlanning() {
                             <th scope="col">Sem.</th>
                             <th scope="col">Semana</th>
                             ${realHeaderCells}
-                            <th scope="col">Suma km</th>
+                            <th scope="col">Total</th>
                         </tr>
                     </thead>
                     <tbody>
