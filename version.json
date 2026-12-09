@@ -1,7 +1,8 @@
 {
-  "version": "1.3.60",
+  "version": "1.3.61",
   "buildDate": "2026-12-09",
   "changelog": [
+    "Equipos: botón Girar y gráfico más ancho",
     "Equipos: gráfico con el inicio y el fin de uso de cada zapatilla",
     "Carreras: botón Girar para ver el gráfico en horizontal",
     "Carreras: el gráfico usa los colores de la app y gira con el móvil",

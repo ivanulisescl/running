@@ -2332,11 +2332,90 @@ body.carrera-photos-open {
     margin-top: 16px;
 }
 
+.equip-chart-rotator {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.equip-chart-headbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
 .equip-chart-title {
-    margin: 0 4px 12px;
+    margin: 0;
+    min-width: 0;
     font-size: 15px;
     font-weight: 700;
     color: var(--text-primary);
+}
+
+.equip-chart-turn {
+    flex: 0 0 auto;
+}
+
+.equip-chart-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.equip-chart-board {
+    min-width: 760px;
+}
+
+body.equip-chart-turned {
+    overflow: hidden;
+}
+
+.equip-chart.is-wide {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+}
+
+.equip-chart.is-wide .equip-chart-rotator {
+    flex: 1;
+    min-height: 0;
+}
+
+.equip-chart.is-wide .equip-chart-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.equip-chart.is-wide .equip-chart-board {
+    min-width: 100%;
+}
+
+.equip-chart.is-turned {
+    padding: 0;
+}
+
+.equip-chart.is-turned .equip-chart-rotator {
+    position: absolute;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    box-sizing: border-box;
+    padding: 12px 16px 14px;
+    background: var(--background);
 }
 
 .equip-chart-empty {

@@ -1,12 +1,13 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.60'; // Versión actual de la app
+let currentAppVersion = '1.3.61'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
 let carrerasView = 'list'; // 'list' | 'chart' en la sección Carreras
 let carrerasChartWide = false; // gráfico a pantalla completa, en horizontal si el móvil sigue en vertical
 let equipmentView = 'list'; // 'list' | 'chart' en la sección Equipos
+let equipmentChartWide = false; // gráfico a pantalla completa, en horizontal si el móvil sigue en vertical
 let equipChartDatesBound = false;
 let historyTypeFilter = ''; // '' = todos, 'entrenamiento' | 'series' | 'carrera'
 let charts = {}; // Objeto para almacenar las instancias de las gráficas
@@ -359,6 +360,7 @@ function toggleSection(sectionId) {
         section.style.display = 'block';
         scrollToSection(sectionId);
     }
+    closeEquipmentChartWideIfHidden();
 }
 
 function setActiveNavButton(activeBtnId) {
@@ -1617,11 +1619,48 @@ function renderEquipmentList() {
     if (equipmentView === 'chart') renderEquipmentChart();
 }
 
+function closeEquipmentChartWideIfHidden() {
+    const section = document.getElementById('equipmentSection');
+    if (!section || section.style.display === 'none') closeEquipmentChartWide();
+}
+
+function closeEquipmentChartWide() {
+    if (!equipmentChartWide) return;
+    equipmentChartWide = false;
+    unlockCarrerasChartOrientation();
+    const host = document.getElementById('equipmentChart');
+    if (host) host.classList.remove('is-wide', 'is-turned');
+    document.body.classList.remove('equip-chart-turned');
+}
+
+function syncEquipmentChartTurn() {
+    const host = document.getElementById('equipmentChart');
+    if (!host) return;
+    const portrait = window.innerHeight > window.innerWidth;
+    host.classList.toggle('is-wide', equipmentChartWide);
+    host.classList.toggle('is-turned', equipmentChartWide && portrait);
+    document.body.classList.toggle('equip-chart-turned', equipmentChartWide);
+}
+
+async function toggleEquipmentChartTurn() {
+    equipmentChartWide = !equipmentChartWide;
+    if (!equipmentChartWide) unlockCarrerasChartOrientation();
+    syncEquipmentChartTurn();
+    renderEquipmentChart();
+    if (!equipmentChartWide) return;
+    try {
+        if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+        }
+    } catch (_) {}
+}
+
 function applyEquipmentView() {
     const showChart = equipmentView === 'chart';
     const btn = document.getElementById('equipmentChartBtn');
     const chart = document.getElementById('equipmentChart');
     const box = document.querySelector('#equipmentSection .equipment-container');
+    if (!showChart) closeEquipmentChartWide();
     if (btn) {
         btn.classList.toggle('active', showChart);
         btn.setAttribute('aria-pressed', showChart ? 'true' : 'false');
@@ -1748,14 +1787,28 @@ function renderEquipmentChart() {
         `;
     }).join('');
 
+    syncEquipmentChartTurn();
+    const turnLabel = equipmentChartWide ? 'Volver' : 'Girar';
     host.innerHTML = `
-        <h3 class="equip-chart-title">${escapeHtml(title)}</h3>
-        <div class="equip-scale">
-            <div class="equip-track equip-years">${yearLines}${yearLabels}</div>
+        <div class="equip-chart-rotator">
+            <div class="equip-chart-headbar">
+                <h3 class="equip-chart-title">${escapeHtml(title)}</h3>
+                <button type="button" class="btn-view-mode equip-chart-turn${equipmentChartWide ? ' active' : ''}" aria-pressed="${equipmentChartWide ? 'true' : 'false'}">${turnLabel}</button>
+            </div>
+            <div class="equip-chart-scroll">
+                <div class="equip-chart-board">
+                    <div class="equip-scale">
+                        <div class="equip-track equip-years">${yearLines}${yearLabels}</div>
+                    </div>
+                    ${body}
+                </div>
+            </div>
         </div>
-        ${body}
     `;
+    const turnBtn = host.querySelector('.equip-chart-turn');
+    if (turnBtn) turnBtn.addEventListener('click', () => toggleEquipmentChartTurn());
     layoutEquipChartDates();
+    requestAnimationFrame(() => layoutEquipChartDates());
 }
 
 function layoutEquipChartDates() {
@@ -1800,9 +1853,17 @@ function layoutEquipChartDates() {
 
 if (!equipChartDatesBound) {
     equipChartDatesBound = true;
-    window.addEventListener('resize', () => {
-        if (equipmentView === 'chart') layoutEquipChartDates();
-    });
+    const refreshEquipChart = () => {
+        if (equipmentView !== 'chart') return;
+        if (equipmentChartWide) {
+            syncEquipmentChartTurn();
+            renderEquipmentChart();
+            return;
+        }
+        layoutEquipChartDates();
+    };
+    window.addEventListener('resize', refreshEquipChart);
+    window.addEventListener('orientationchange', refreshEquipChart);
 }
 
 // Actualizar select de equipos en el formulario
