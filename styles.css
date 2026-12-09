@@ -1728,6 +1728,147 @@ header h1 {
     color: var(--danger-color);
 }
 
+.marcas-section-header {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.marcas-section-header h2 {
+    font-size: 1.5em;
+}
+
+#marcasIntro[hidden],
+#marcasList[hidden],
+.race-chart[hidden] {
+    display: none !important;
+}
+
+.race-chart {
+    background: #171717;
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 12px 16px 14px;
+}
+
+.race-chart-title {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.race-chart-empty {
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 0.95em;
+}
+
+.race-chart-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+.race-chart-row {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    align-items: start;
+}
+
+.race-chart-gutter {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: #171717;
+    padding-right: 8px;
+}
+
+.race-chart-year {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.race-chart-count {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #9a9a9a;
+    line-height: 1.2;
+}
+
+.race-chart-months,
+.race-chart-plot {
+    position: relative;
+    min-width: 0;
+}
+
+.race-chart-months {
+    height: 22px;
+}
+
+.race-chart-months span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    color: #8e8e8e;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.race-chart-axis {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #3a3a3a;
+    transform: translateY(-50%);
+}
+
+.race-chart-stem {
+    position: absolute;
+    width: 1px;
+    background: #6a6a6a;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.race-chart-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3b82f6;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.race-chart-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 2;
+    line-height: 1.15;
+}
+
+.race-chart-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f3f3f3;
+    white-space: nowrap;
+}
+
+.race-chart-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+}
+
 .marcas-list {
     display: flex;
     flex-direction: column;

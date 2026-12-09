@@ -1,7 +1,8 @@
 {
-  "version": "1.3.56",
-  "buildDate": "2026-11-30",
+  "version": "1.3.57",
+  "buildDate": "2026-12-09",
   "changelog": [
+    "Carreras: gráfico con la línea de tiempo de las pruebas realizadas",
     "Tabla real: columna Total con el número de sesiones, distancia destacada y series sin la palabra Series",
     "Historial y tabla real: desnivel por km; las series muestran su nota en la misma línea",
     "Galería: la música se pausa al abrir un vídeo",

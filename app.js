@@ -1,9 +1,10 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.56'; // Versión actual de la app
+let currentAppVersion = '1.3.57'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
+let carrerasView = 'list'; // 'list' | 'chart' en la sección Carreras
 let historyTypeFilter = ''; // '' = todos, 'entrenamiento' | 'series' | 'carrera'
 let charts = {}; // Objeto para almacenar las instancias de las gráficas
 let equipmentList = []; // Lista de equipos disponibles
@@ -58,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupActivitiesMonthSelector();
     setupEquipmentSection();
     setupMarcaForm();
+    setupCarrerasChart();
     setupRecordForm();
     setupHistoryViewToggle();
     setupHistoryTypeFilter();
@@ -2101,6 +2103,233 @@ function renderMarcas() {
             openCarreraPhotos(btn.getAttribute('data-session-id'));
         });
     });
+    if (carrerasView === 'chart') renderCarrerasChart();
+}
+
+const RACE_CHART_MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+function raceChartName(session) {
+    const notes = (session.notes || '').trim();
+    if (notes) return notes;
+    const loc = (session.localizacion || '').trim();
+    if (loc) return loc;
+    const dist = Number(session.distance);
+    if (dist > 0) {
+        const rounded = Math.round(dist * 10) / 10;
+        const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+        return `${text} km`;
+    }
+    return 'Carrera';
+}
+
+function raceChartDateParts(dateStr) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dateStr || ''));
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    const utc = Date.UTC(year, month - 1, day);
+    const start = Date.UTC(year, 0, 1);
+    const end = Date.UTC(year + 1, 0, 1);
+    const days = Math.round((end - start) / 86400000);
+    const index = Math.round((utc - start) / 86400000);
+    if (index < 0 || index >= days) return null;
+    return {
+        year,
+        label: `${day} ${RACE_CHART_MONTHS[month - 1]}`,
+        fraction: days <= 1 ? 0 : index / (days - 1)
+    };
+}
+
+function measureRaceChartLabel(dateLabel, name) {
+    const canvas = measureRaceChartLabel._canvas || (measureRaceChartLabel._canvas = document.createElement('canvas'));
+    const ctx = canvas.getContext('2d');
+    const family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = `600 12px ${family}`;
+    const dateW = ctx.measureText(dateLabel).width;
+    ctx.font = `700 13px ${family}`;
+    const nameW = ctx.measureText(name).width;
+    return Math.ceil(Math.max(dateW, nameW));
+}
+
+function layoutRaceChartYear(races, plotW) {
+    const pad = 12;
+    const lanes = [];
+    const boxFor = (x, w) => {
+        if (x - w >= 0) return { left: x - w, right: x };
+        if (x + w <= plotW) return { left: x, right: x + w };
+        const left = Math.max(0, Math.min(x - w / 2, plotW - w));
+        return { left, right: left + w };
+    };
+    const overlaps = (a, b) => a.left < b.right + pad && a.right > b.left - pad;
+    races.forEach(race => {
+        const box = boxFor(race.x, race.labelW);
+        let chosenLane = null;
+        for (let lane = 0; lane < races.length; lane++) {
+            const occupied = lanes[lane] || [];
+            if (occupied.some(other => overlaps(box, other))) continue;
+            const stemCrossesUpper = lanes.slice(0, lane).some(laneBoxes =>
+                laneBoxes.some(other => race.x > other.left + 1 && race.x < other.right - 1)
+            );
+            if (stemCrossesUpper) continue;
+            const coversLowerStem = races.some(other =>
+                other.lane != null &&
+                other.lane > lane &&
+                box.left + 1 < other.x &&
+                other.x < box.right - 1
+            );
+            if (coversLowerStem) continue;
+            chosenLane = lane;
+            break;
+        }
+        if (chosenLane == null) {
+            chosenLane = lanes.length;
+            for (let lane = 0; lane < lanes.length; lane++) {
+                if (!(lanes[lane] || []).some(other => overlaps(box, other))) {
+                    chosenLane = lane;
+                    break;
+                }
+            }
+        }
+        if (!lanes[chosenLane]) lanes[chosenLane] = [];
+        lanes[chosenLane].push(box);
+        race.lane = chosenLane;
+        race.left = box.left;
+    });
+    return Math.max(1, lanes.length);
+}
+
+function applyCarrerasView() {
+    const showChart = carrerasView === 'chart';
+    const btn = document.getElementById('carrerasChartBtn');
+    const chart = document.getElementById('carrerasChart');
+    const list = document.getElementById('marcasList');
+    const intro = document.getElementById('marcasIntro');
+    const form = document.getElementById('marcaFormContainer');
+    if (btn) {
+        btn.classList.toggle('active', showChart);
+        btn.setAttribute('aria-pressed', showChart ? 'true' : 'false');
+    }
+    if (list) list.hidden = showChart;
+    if (intro) intro.hidden = showChart;
+    if (chart) chart.hidden = !showChart;
+    if (showChart && form) form.style.display = 'none';
+    if (showChart) renderCarrerasChart();
+}
+
+function setupCarrerasChart() {
+    const btn = document.getElementById('carrerasChartBtn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        carrerasView = carrerasView === 'chart' ? 'list' : 'chart';
+        applyCarrerasView();
+    });
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+        if (carrerasView !== 'chart') return;
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => renderCarrerasChart(), 150);
+    });
+}
+
+function renderCarrerasChart() {
+    const host = document.getElementById('carrerasChart');
+    if (!host) return;
+    const races = getCarreraSessions()
+        .map(session => {
+            const parts = raceChartDateParts(session.date);
+            if (!parts) return null;
+            const name = raceChartName(session);
+            return {
+                session,
+                year: parts.year,
+                dateLabel: parts.label,
+                fraction: parts.fraction,
+                name
+            };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.year - b.year || a.fraction - b.fraction);
+
+    if (races.length === 0) {
+        host.innerHTML = '<p class="race-chart-empty">No hay sesiones de tipo Carrera. Añade una carrera en Nueva sesión.</p>';
+        return;
+    }
+
+    const years = [];
+    const firstYear = races[0].year;
+    const lastYear = races[races.length - 1].year;
+    for (let year = firstYear; year <= lastYear; year++) years.push(year);
+    const byYear = new Map(years.map(year => [year, races.filter(race => race.year === year)]));
+    const title = firstYear === lastYear
+        ? `Carreras realizadas · ${firstYear}`
+        : `Carreras realizadas · ${firstYear}–${lastYear}`;
+
+    const scroll = document.createElement('div');
+    scroll.className = 'race-chart-scroll';
+    host.innerHTML = '';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'race-chart-title';
+    titleEl.textContent = title;
+    host.appendChild(titleEl);
+    host.appendChild(scroll);
+
+    const gutterW = 86;
+    const available = Math.max(0, (scroll.clientWidth || 0) - gutterW);
+    // En el móvil el año no cabe entero: se mantiene un ancho mínimo y se desplaza.
+    const plotW = available >= 520 ? available : 640;
+
+    const inset = 10;
+    const axisY = 11;
+    const labelH = 32;
+    const laneGap = 14;
+    const firstGap = 12;
+    const span = Math.max(1, plotW - inset * 2);
+    const monthHtml = RACE_CHART_MONTHS.map((month, index) => {
+        const x = inset + ((index + 0.5) / 12) * span;
+        return `<span style="left:${x}px">${month}</span>`;
+    }).join('');
+
+    const rowStyle = plotW > available + 1 ? ` style="grid-template-columns:86px ${plotW}px"` : '';
+    const rows = [`<div class="race-chart-row race-chart-head"${rowStyle}><div class="race-chart-gutter"></div><div class="race-chart-months">${monthHtml}</div></div>`];
+    years.forEach(year => {
+        const yearRaces = byYear.get(year) || [];
+        yearRaces.forEach(race => {
+            race.x = inset + race.fraction * span;
+            race.labelW = measureRaceChartLabel(race.dateLabel, race.name);
+        });
+        const laneCount = yearRaces.length ? layoutRaceChartYear(yearRaces, plotW) : 1;
+        const plotH = axisY + firstGap + laneCount * labelH + (laneCount - 1) * laneGap + 18;
+        const gutterPad = Math.max(0, axisY - 8);
+        const marks = yearRaces.map(race => {
+            const top = axisY + firstGap + race.lane * (labelH + laneGap);
+            const stemH = Math.max(0, top - axisY);
+            return `
+                <div class="race-chart-stem" style="left:${race.x}px;top:${axisY}px;height:${stemH}px"></div>
+                <div class="race-chart-label" style="left:${race.left}px;top:${top}px">
+                    <span class="race-chart-date">${escapeHtml(race.dateLabel)}</span>
+                    <span class="race-chart-name">${escapeHtml(race.name)}</span>
+                </div>
+                <div class="race-chart-dot" style="left:${race.x}px;top:${axisY}px" title="${escapeHtml(`${race.dateLabel} ${race.name}`)}"></div>
+            `;
+        }).join('');
+        const count = yearRaces.length;
+        const countText = count === 1 ? '1 prueba' : `${count} pruebas`;
+        rows.push(`
+            <div class="race-chart-row"${rowStyle}>
+                <div class="race-chart-gutter" style="padding-top:${gutterPad}px">
+                    <div class="race-chart-year">${year}</div>
+                    <div class="race-chart-count">${countText}</div>
+                </div>
+                <div class="race-chart-plot" style="height:${plotH}px">
+                    <div class="race-chart-axis" style="top:${axisY}px"></div>
+                    ${marks}
+                </div>
+            </div>
+        `);
+    });
+    scroll.innerHTML = rows.join('');
 }
 
 function openMarcaForm(sessionId) {
