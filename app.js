@@ -1,11 +1,13 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.59'; // Versión actual de la app
+let currentAppVersion = '1.3.60'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
 let carrerasView = 'list'; // 'list' | 'chart' en la sección Carreras
 let carrerasChartWide = false; // gráfico a pantalla completa, en horizontal si el móvil sigue en vertical
+let equipmentView = 'list'; // 'list' | 'chart' en la sección Equipos
+let equipChartDatesBound = false;
 let historyTypeFilter = ''; // '' = todos, 'entrenamiento' | 'series' | 'carrera'
 let charts = {}; // Objeto para almacenar las instancias de las gráficas
 let equipmentList = []; // Lista de equipos disponibles
@@ -417,6 +419,7 @@ function setupNavigationButtons() {
         equipmentBtn.addEventListener('click', () => {
             toggleSection('equipmentSection');
             setActiveNavButton(equipmentSection.style.display !== 'none' ? 'equipmentBtn' : null);
+            if (equipmentSection.style.display !== 'none' && equipmentView === 'chart') renderEquipmentChart();
         });
     }
     if (recordsBtn && recordsSection) {
@@ -1343,6 +1346,14 @@ function setupEquipmentSection() {
     const addBtn = document.getElementById('addEquipmentBtn');
     const input = document.getElementById('newEquipmentInput');
     
+    const chartBtn = document.getElementById('equipmentChartBtn');
+    if (chartBtn) {
+        chartBtn.addEventListener('click', () => {
+            equipmentView = equipmentView === 'chart' ? 'list' : 'chart';
+            applyEquipmentView();
+        });
+    }
+
     if (addBtn && input) {
         addBtn.addEventListener('click', () => {
             addNewEquipment();
@@ -1603,6 +1614,195 @@ function renderEquipmentList() {
             </div>
         `;
     }).join('');
+    if (equipmentView === 'chart') renderEquipmentChart();
+}
+
+function applyEquipmentView() {
+    const showChart = equipmentView === 'chart';
+    const btn = document.getElementById('equipmentChartBtn');
+    const chart = document.getElementById('equipmentChart');
+    const box = document.querySelector('#equipmentSection .equipment-container');
+    if (btn) {
+        btn.classList.toggle('active', showChart);
+        btn.setAttribute('aria-pressed', showChart ? 'true' : 'false');
+    }
+    if (box) box.hidden = showChart;
+    if (chart) chart.hidden = !showChart;
+    if (showChart) renderEquipmentChart();
+}
+
+function equipmentChartName(eq) {
+    if (typeof eq === 'object' && eq && String(eq.name || '').trim()) return String(eq.name).trim();
+    return getEquipmentName(eq);
+}
+
+function getEquipmentUsage(equipmentRef) {
+    const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const full = typeof equipmentRef === 'string' ? equipmentRef : getEquipmentName(equipmentRef);
+    const base = typeof equipmentRef === 'object' && equipmentRef ? String(equipmentRef.name || '').trim() : '';
+    const targetFull = norm(full);
+    const targetBase = norm(base);
+    let km = 0;
+    let start = null;
+    let end = null;
+    sessions.forEach(s => {
+        const eq = norm(s.equipo);
+        if (!eq) return;
+        const matches = eq === targetFull || (targetBase && (eq === targetBase || eq.startsWith(targetBase + ' ')));
+        if (!matches) return;
+        km += Number(s.distance) || 0;
+        const date = String(s.date || '').slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        if (!start || date < start) start = date;
+        if (!end || date > end) end = date;
+    });
+    if (!start) {
+        const desde = getEquipmentDesde(equipmentRef);
+        if (desde && desde !== '1970-01-01') start = end = desde;
+    }
+    return { km, start, end };
+}
+
+function formatEquipChartDate(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!match) return '';
+    return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
+function equipChartFraction(iso, rangeStart, rangeEnd) {
+    const t = new Date(iso + 'T00:00:00').getTime();
+    const a = new Date(rangeStart + 'T00:00:00').getTime();
+    const b = new Date(rangeEnd + 'T00:00:00').getTime();
+    if (!(b > a)) return 0;
+    return Math.min(1, Math.max(0, (t - a) / (b - a)));
+}
+
+function renderEquipmentChart() {
+    const host = document.getElementById('equipmentChart');
+    if (!host) return;
+    const rows = equipmentList.map(eq => {
+        const usage = getEquipmentUsage(eq);
+        const estado = typeof eq === 'object' && eq && eq.estado ? eq.estado : 'Activo';
+        return {
+            name: equipmentChartName(eq),
+            km: usage.km,
+            start: usage.start,
+            end: usage.end || usage.start,
+            inUse: estado !== 'Retirado'
+        };
+    }).filter(row => row.start);
+
+    if (rows.length === 0) {
+        host.innerHTML = '<p class="equip-chart-empty">No hay equipos registrados. Añade tu primer equipo.</p>';
+        return;
+    }
+
+    rows.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+    const firstYear = Number(rows[0].start.slice(0, 4));
+    const lastYear = rows.reduce((max, row) => Math.max(max, Number(row.end.slice(0, 4))), firstYear);
+    const years = [];
+    for (let year = firstYear; year <= lastYear; year++) years.push(year);
+    const rangeStart = `${firstYear}-01-01`;
+    const rangeEnd = `${lastYear + 1}-01-01`;
+    const title = firstYear === lastYear
+        ? `Uso de las zapatillas · ${firstYear}`
+        : `Uso de las zapatillas · ${firstYear}–${lastYear}`;
+    const yearLines = years.map((_, index) => `<span class="equip-year-line" style="left:${(index / years.length) * 100}%"></span>`).join('')
+        + '<span class="equip-year-line" style="left:100%"></span>';
+    const yearLabels = years.map((year, index) => `<span class="equip-year" style="left:${((index + 0.5) / years.length) * 100}%">${year}</span>`).join('');
+
+    const body = rows.map(row => {
+        const startF = equipChartFraction(row.start, rangeStart, rangeEnd);
+        const endF = equipChartFraction(row.end, rangeStart, rangeEnd);
+        const span = endF - startF;
+        const tiny = span < 0.012;
+        const short = !tiny && span < 0.05;
+        const left = startF * 100;
+        const width = span * 100;
+        const barClass = tiny ? ' is-point' : (short && endF > 0.9 ? ' is-end' : '');
+        const kmText = row.km.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const status = row.inUse ? 'En uso' : 'Retirada';
+        const startLabel = formatEquipChartDate(row.start);
+        const endLabel = formatEquipChartDate(row.end);
+        const rangeLabel = row.start === row.end ? startLabel : `${startLabel} — ${endLabel}`;
+        const endDate = row.start === row.end
+            ? ''
+            : `<span class="equip-date equip-date-end">${escapeHtml(endLabel)}</span>`;
+        return `
+            <div class="equip-row">
+                <div class="equip-meta">
+                    <div class="equip-name">${escapeHtml(row.name)}</div>
+                </div>
+                <div class="equip-track">
+                    ${yearLines}
+                    <div class="equip-bar${barClass}" style="left:${left}%;width:${width}%">
+                        <span class="equip-date equip-date-start" data-start="${escapeHtml(startLabel)}" data-range="${escapeHtml(rangeLabel)}">${escapeHtml(startLabel)}</span>
+                        ${endDate}
+                    </div>
+                </div>
+                <div class="equip-side">
+                    <span class="equip-km">${kmText} km</span>
+                    <span class="equip-status ${row.inUse ? 'is-active' : 'is-retired'}">${status}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    host.innerHTML = `
+        <h3 class="equip-chart-title">${escapeHtml(title)}</h3>
+        <div class="equip-scale">
+            <div class="equip-track equip-years">${yearLines}${yearLabels}</div>
+        </div>
+        ${body}
+    `;
+    layoutEquipChartDates();
+}
+
+function layoutEquipChartDates() {
+    const host = document.getElementById('equipmentChart');
+    if (!host) return;
+    host.querySelectorAll('.equip-bar').forEach(bar => {
+        const start = bar.querySelector('.equip-date-start');
+        const end = bar.querySelector('.equip-date-end');
+        if (!start) return;
+        bar.classList.remove('is-crowded');
+        start.style.marginLeft = '';
+        start.textContent = start.dataset.start || start.textContent;
+        if (end) end.style.marginLeft = '';
+        const track = bar.parentElement.getBoundingClientRect();
+        const clamp = (el) => {
+            const box = el.getBoundingClientRect();
+            if (box.left < track.left) el.style.marginLeft = `${track.left - box.left}px`;
+            else if (box.right > track.right) el.style.marginLeft = `${track.right - box.right}px`;
+        };
+        const overlaps = () => {
+            if (!end) return false;
+            const a = start.getBoundingClientRect();
+            const b = end.getBoundingClientRect();
+            return a.right + 4 > b.left;
+        };
+        if (overlaps()) {
+            bar.classList.add('is-crowded');
+            start.textContent = start.dataset.range || start.textContent;
+        }
+        clamp(start);
+        if (end && !bar.classList.contains('is-crowded')) {
+            clamp(end);
+            if (overlaps()) {
+                bar.classList.add('is-crowded');
+                start.style.marginLeft = '';
+                start.textContent = start.dataset.range || start.textContent;
+                clamp(start);
+            }
+        }
+    });
+}
+
+if (!equipChartDatesBound) {
+    equipChartDatesBound = true;
+    window.addEventListener('resize', () => {
+        if (equipmentView === 'chart') layoutEquipChartDates();
+    });
 }
 
 // Actualizar select de equipos en el formulario

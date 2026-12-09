@@ -2309,6 +2309,246 @@ body.carrera-photos-open {
     margin-top: 20px;
 }
 
+.equipment-section-header {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.equipment-section-header h2 {
+    font-size: 1.5em;
+}
+
+.equipment-container[hidden],
+.equip-chart[hidden] {
+    display: none !important;
+}
+
+.equip-chart {
+    background: var(--background);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 12px 8px;
+    margin-top: 16px;
+}
+
+.equip-chart-title {
+    margin: 0 4px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.equip-chart-empty {
+    margin: 8px 4px 16px;
+    color: var(--text-secondary);
+}
+
+.equip-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "meta side"
+        "track track";
+    column-gap: 12px;
+    align-items: center;
+    padding: 8px 0 6px;
+    border-top: 1px solid var(--border-color);
+}
+
+.equip-meta,
+.equip-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.equip-meta {
+    grid-area: meta;
+}
+
+.equip-side {
+    grid-area: side;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.equip-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-primary);
+}
+
+.equip-date {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: var(--background);
+    z-index: 2;
+}
+
+.equip-date-start {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+.equip-date-end {
+    left: 100%;
+    transform: none;
+}
+
+.equip-bar.is-crowded .equip-date-start,
+.equip-bar.is-point .equip-date-start {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.equip-bar.is-crowded .equip-date-end {
+    display: none;
+}
+
+.equip-km {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.equip-status {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.equip-status.is-active {
+    color: var(--accent-green);
+}
+
+.equip-status.is-retired {
+    color: var(--text-secondary);
+}
+
+.equip-scale {
+    padding: 0 0 2px;
+}
+
+.equip-track {
+    position: relative;
+    grid-area: track;
+    height: 46px;
+}
+
+.equip-years {
+    height: 28px;
+}
+
+.equip-year-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #C5D0DA;
+}
+
+.equip-year {
+    position: absolute;
+    top: 2px;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.equip-bar {
+    position: absolute;
+    bottom: 6px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 999px;
+    z-index: 1;
+}
+
+.equip-bar::before,
+.equip-bar::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--primary-dark);
+    box-sizing: border-box;
+}
+
+.equip-bar::before {
+    left: 0;
+    transform: translateX(-50%);
+}
+
+.equip-bar::after {
+    right: 0;
+    transform: translateX(50%);
+}
+
+.equip-bar.is-end {
+    left: auto !important;
+    right: 2px;
+    width: 22px !important;
+}
+
+.equip-bar.is-point {
+    width: 12px !important;
+    background: transparent;
+}
+
+.equip-bar.is-point::after {
+    display: none;
+}
+
+@media (min-width: 840px) {
+    .equip-scale,
+    .equip-row {
+        grid-template-columns: 210px minmax(160px, 1fr) 112px;
+        grid-template-areas: "meta track side";
+        align-items: center;
+    }
+
+    .equip-scale {
+        display: grid;
+        column-gap: 12px;
+        padding: 0;
+        min-height: 22px;
+    }
+
+    .equip-scale .equip-track {
+        grid-area: auto;
+        grid-column: 2;
+        height: 22px;
+    }
+
+    .equip-row {
+        align-items: end;
+    }
+
+    .equip-meta,
+    .equip-side {
+        padding-bottom: 4px;
+    }
+
+    .equip-row .equip-track {
+        height: 46px;
+    }
+}
+
 .equipment-list-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
