@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.57'; // Versión actual de la app
+let currentAppVersion = '1.3.58'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -2226,11 +2226,13 @@ function setupCarrerasChart() {
         applyCarrerasView();
     });
     let resizeTimer = 0;
-    window.addEventListener('resize', () => {
+    const refreshChartAfterRotate = () => {
         if (carrerasView !== 'chart') return;
         window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(() => renderCarrerasChart(), 150);
-    });
+        resizeTimer = window.setTimeout(() => renderCarrerasChart(), 200);
+    };
+    window.addEventListener('resize', refreshChartAfterRotate);
+    window.addEventListener('orientationchange', refreshChartAfterRotate);
 }
 
 function renderCarrerasChart() {

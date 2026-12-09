@@ -1744,23 +1744,24 @@ header h1 {
 }
 
 .race-chart {
-    background: #171717;
-    color: #fff;
-    border-radius: 14px;
+    background: var(--background);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
     padding: 18px 12px 16px 14px;
 }
 
 .race-chart-title {
     margin: 0 0 16px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .race-chart-empty {
     margin: 0;
-    color: #bdbdbd;
+    color: var(--text-secondary);
     font-size: 0.95em;
 }
 
@@ -1780,7 +1781,7 @@ header h1 {
     position: sticky;
     left: 0;
     z-index: 4;
-    background: #171717;
+    background: var(--background);
     padding-right: 8px;
 }
 
@@ -1788,14 +1789,14 @@ header h1 {
     font-size: 15px;
     font-weight: 800;
     line-height: 1.1;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .race-chart-count {
     margin-top: 2px;
     font-size: 12px;
     font-weight: 500;
-    color: #9a9a9a;
+    color: var(--text-secondary);
     line-height: 1.2;
 }
 
@@ -1813,9 +1814,9 @@ header h1 {
     position: absolute;
     top: 0;
     transform: translateX(-50%);
-    color: #8e8e8e;
+    color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -1824,14 +1825,14 @@ header h1 {
     left: 0;
     right: 0;
     height: 1px;
-    background: #3a3a3a;
+    background: #C5D0DA;
     transform: translateY(-50%);
 }
 
 .race-chart-stem {
     position: absolute;
     width: 1px;
-    background: #6a6a6a;
+    background: #A8B4C0;
     transform: translateX(-50%);
     z-index: 1;
 }
@@ -1841,7 +1842,8 @@ header h1 {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #3b82f6;
+    background: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--background);
     transform: translate(-50%, -50%);
     z-index: 3;
 }
@@ -1858,14 +1860,14 @@ header h1 {
 .race-chart-date {
     font-size: 12px;
     font-weight: 600;
-    color: #f3f3f3;
+    color: var(--text-secondary);
     white-space: nowrap;
 }
 
 .race-chart-name {
     font-size: 13px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     white-space: nowrap;
 }
 
