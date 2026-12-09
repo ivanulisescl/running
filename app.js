@@ -1,10 +1,11 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.58'; // Versión actual de la app
+let currentAppVersion = '1.3.59'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
 let carrerasView = 'list'; // 'list' | 'chart' en la sección Carreras
+let carrerasChartWide = false; // gráfico a pantalla completa, en horizontal si el móvil sigue en vertical
 let historyTypeFilter = ''; // '' = todos, 'entrenamiento' | 'series' | 'carrera'
 let charts = {}; // Objeto para almacenar las instancias de las gráficas
 let equipmentList = []; // Lista de equipos disponibles
@@ -2207,6 +2208,10 @@ function applyCarrerasView() {
     const list = document.getElementById('marcasList');
     const intro = document.getElementById('marcasIntro');
     const form = document.getElementById('marcaFormContainer');
+    if (!showChart && carrerasChartWide) {
+        carrerasChartWide = false;
+        unlockCarrerasChartOrientation();
+    }
     if (btn) {
         btn.classList.toggle('active', showChart);
         btn.setAttribute('aria-pressed', showChart ? 'true' : 'false');
@@ -2216,6 +2221,35 @@ function applyCarrerasView() {
     if (chart) chart.hidden = !showChart;
     if (showChart && form) form.style.display = 'none';
     if (showChart) renderCarrerasChart();
+    else document.body.classList.remove('race-chart-turned');
+}
+
+function unlockCarrerasChartOrientation() {
+    try {
+        if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (_) {}
+}
+
+function syncCarrerasChartTurn() {
+    const host = document.getElementById('carrerasChart');
+    if (!host) return;
+    const portrait = window.innerHeight > window.innerWidth;
+    host.classList.toggle('is-wide', carrerasChartWide);
+    host.classList.toggle('is-turned', carrerasChartWide && portrait);
+    document.body.classList.toggle('race-chart-turned', carrerasChartWide);
+}
+
+async function toggleCarrerasChartTurn() {
+    carrerasChartWide = !carrerasChartWide;
+    if (!carrerasChartWide) unlockCarrerasChartOrientation();
+    syncCarrerasChartTurn();
+    renderCarrerasChart();
+    if (!carrerasChartWide) return;
+    try {
+        if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+        }
+    } catch (_) {}
 }
 
 function setupCarrerasChart() {
@@ -2268,14 +2302,28 @@ function renderCarrerasChart() {
         ? `Carreras realizadas · ${firstYear}`
         : `Carreras realizadas · ${firstYear}–${lastYear}`;
 
+    syncCarrerasChartTurn();
     const scroll = document.createElement('div');
     scroll.className = 'race-chart-scroll';
     host.innerHTML = '';
+    const rotator = document.createElement('div');
+    rotator.className = 'race-chart-rotator';
+    const headbar = document.createElement('div');
+    headbar.className = 'race-chart-headbar';
     const titleEl = document.createElement('h3');
     titleEl.className = 'race-chart-title';
     titleEl.textContent = title;
-    host.appendChild(titleEl);
-    host.appendChild(scroll);
+    const turnBtn = document.createElement('button');
+    turnBtn.type = 'button';
+    turnBtn.className = 'btn-view-mode race-chart-turn' + (carrerasChartWide ? ' active' : '');
+    turnBtn.textContent = carrerasChartWide ? 'Volver' : 'Girar';
+    turnBtn.setAttribute('aria-pressed', carrerasChartWide ? 'true' : 'false');
+    turnBtn.addEventListener('click', () => toggleCarrerasChartTurn());
+    headbar.appendChild(titleEl);
+    headbar.appendChild(turnBtn);
+    rotator.appendChild(headbar);
+    rotator.appendChild(scroll);
+    host.appendChild(rotator);
 
     const gutterW = 86;
     const available = Math.max(0, (scroll.clientWidth || 0) - gutterW);
