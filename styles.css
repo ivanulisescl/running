@@ -2425,32 +2425,21 @@ body.equip-chart-turned {
 
 .equip-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-        "meta side"
-        "track track";
-    column-gap: 12px;
+        "meta"
+        "track";
     align-items: center;
-    padding: 8px 0 6px;
+    padding: 2px 0 0;
     border-top: 1px solid var(--border-color);
 }
 
-.equip-meta,
-.equip-side {
+.equip-meta {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-}
-
-.equip-meta {
     grid-area: meta;
-}
-
-.equip-side {
-    grid-area: side;
-    align-items: flex-end;
-    text-align: right;
 }
 
 .equip-name {
@@ -2462,7 +2451,7 @@ body.equip-chart-turned {
 
 .equip-date {
     position: absolute;
-    bottom: calc(100% + 4px);
+    bottom: calc(100% + 2px);
     font-size: 11px;
     line-height: 1;
     color: var(--text-secondary);
@@ -2492,16 +2481,24 @@ body.equip-chart-turned {
 }
 
 .equip-km {
-    font-size: 13px;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
     font-weight: 700;
+    line-height: 1;
     color: var(--text-primary);
     white-space: nowrap;
+    background: var(--background);
+    z-index: 2;
 }
 
 .equip-status {
-    margin-top: 2px;
+    margin-top: 1px;
     font-size: 12px;
     font-weight: 600;
+    line-height: 1.1;
     white-space: nowrap;
 }
 
@@ -2513,18 +2510,10 @@ body.equip-chart-turned {
     color: var(--text-secondary);
 }
 
-.equip-scale {
-    padding: 0 0 2px;
-}
-
 .equip-track {
     position: relative;
     grid-area: track;
-    height: 46px;
-}
-
-.equip-years {
-    height: 28px;
+    height: 38px;
 }
 
 .equip-year-line {
@@ -2535,19 +2524,9 @@ body.equip-chart-turned {
     background: #C5D0DA;
 }
 
-.equip-year {
-    position: absolute;
-    top: 2px;
-    transform: translateX(-50%);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    white-space: nowrap;
-}
-
 .equip-bar {
     position: absolute;
-    bottom: 6px;
+    bottom: 15px;
     height: 8px;
     background: var(--primary-color);
     border-radius: 999px;
@@ -2594,37 +2573,19 @@ body.equip-chart-turned {
 }
 
 @media (min-width: 840px) {
-    .equip-scale,
     .equip-row {
-        grid-template-columns: 210px minmax(160px, 1fr) 112px;
-        grid-template-areas: "meta track side";
-        align-items: center;
-    }
-
-    .equip-scale {
-        display: grid;
-        column-gap: 12px;
-        padding: 0;
-        min-height: 22px;
-    }
-
-    .equip-scale .equip-track {
-        grid-area: auto;
-        grid-column: 2;
-        height: 22px;
-    }
-
-    .equip-row {
+        grid-template-columns: 168px minmax(0, 1fr);
+        grid-template-areas: "meta track";
         align-items: end;
+        column-gap: 10px;
     }
 
-    .equip-meta,
-    .equip-side {
-        padding-bottom: 4px;
+    .equip-meta {
+        padding-bottom: 14px;
     }
 
     .equip-row .equip-track {
-        height: 46px;
+        height: 38px;
     }
 }
 

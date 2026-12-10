@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.61'; // Versión actual de la app
+let currentAppVersion = '1.3.62'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -1705,7 +1705,7 @@ function getEquipmentUsage(equipmentRef) {
 function formatEquipChartDate(iso) {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
     if (!match) return '';
-    return `${match[3]}/${match[2]}/${match[1]}`;
+    return `${match[3]}/${match[2]}/${match[1].slice(2)}`;
 }
 
 function equipChartFraction(iso, rangeStart, rangeEnd) {
@@ -1743,12 +1743,8 @@ function renderEquipmentChart() {
     for (let year = firstYear; year <= lastYear; year++) years.push(year);
     const rangeStart = `${firstYear}-01-01`;
     const rangeEnd = `${lastYear + 1}-01-01`;
-    const title = firstYear === lastYear
-        ? `Uso de las zapatillas · ${firstYear}`
-        : `Uso de las zapatillas · ${firstYear}–${lastYear}`;
     const yearLines = years.map((_, index) => `<span class="equip-year-line" style="left:${(index / years.length) * 100}%"></span>`).join('')
         + '<span class="equip-year-line" style="left:100%"></span>';
-    const yearLabels = years.map((year, index) => `<span class="equip-year" style="left:${((index + 0.5) / years.length) * 100}%">${year}</span>`).join('');
 
     const body = rows.map(row => {
         const startF = equipChartFraction(row.start, rangeStart, rangeEnd);
@@ -1759,7 +1755,7 @@ function renderEquipmentChart() {
         const left = startF * 100;
         const width = span * 100;
         const barClass = tiny ? ' is-point' : (short && endF > 0.9 ? ' is-end' : '');
-        const kmText = row.km.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const kmText = Math.round(row.km).toLocaleString('es-ES');
         const status = row.inUse ? 'En uso' : 'Retirada';
         const startLabel = formatEquipChartDate(row.start);
         const endLabel = formatEquipChartDate(row.end);
@@ -1771,17 +1767,15 @@ function renderEquipmentChart() {
             <div class="equip-row">
                 <div class="equip-meta">
                     <div class="equip-name">${escapeHtml(row.name)}</div>
+                    <span class="equip-status ${row.inUse ? 'is-active' : 'is-retired'}">${status}</span>
                 </div>
                 <div class="equip-track">
                     ${yearLines}
                     <div class="equip-bar${barClass}" style="left:${left}%;width:${width}%">
                         <span class="equip-date equip-date-start" data-start="${escapeHtml(startLabel)}" data-range="${escapeHtml(rangeLabel)}">${escapeHtml(startLabel)}</span>
                         ${endDate}
+                        <span class="equip-km">${kmText} km</span>
                     </div>
-                </div>
-                <div class="equip-side">
-                    <span class="equip-km">${kmText} km</span>
-                    <span class="equip-status ${row.inUse ? 'is-active' : 'is-retired'}">${status}</span>
                 </div>
             </div>
         `;
@@ -1792,14 +1786,11 @@ function renderEquipmentChart() {
     host.innerHTML = `
         <div class="equip-chart-rotator">
             <div class="equip-chart-headbar">
-                <h3 class="equip-chart-title">${escapeHtml(title)}</h3>
+                <h3 class="equip-chart-title">Gráfico de uso de zapatillas</h3>
                 <button type="button" class="btn-view-mode equip-chart-turn${equipmentChartWide ? ' active' : ''}" aria-pressed="${equipmentChartWide ? 'true' : 'false'}">${turnLabel}</button>
             </div>
             <div class="equip-chart-scroll">
                 <div class="equip-chart-board">
-                    <div class="equip-scale">
-                        <div class="equip-track equip-years">${yearLines}${yearLabels}</div>
-                    </div>
                     ${body}
                 </div>
             </div>
@@ -1847,6 +1838,13 @@ function layoutEquipChartDates() {
                 start.textContent = start.dataset.range || start.textContent;
                 clamp(start);
             }
+        }
+        const km = bar.querySelector('.equip-km');
+        if (km) {
+            km.style.marginLeft = '';
+            const box = km.getBoundingClientRect();
+            if (box.left < track.left) km.style.marginLeft = `${track.left - box.left}px`;
+            else if (box.right > track.right) km.style.marginLeft = `${track.right - box.right}px`;
         }
     });
 }
