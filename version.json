@@ -1,7 +1,8 @@
 {
-  "version": "1.3.62",
+  "version": "1.3.63",
   "buildDate": "2026-12-10",
   "changelog": [
+    "Equipos: sin líneas de año, barra fina y nombre junto a la línea de vida",
     "Equipos: gráfico más compacto, sin escala de años y título Gráfico de uso de zapatillas",
     "Equipos: botón Girar y gráfico más ancho",
     "Equipos: gráfico con el inicio y el fin de uso de cada zapatilla",

@@ -2425,12 +2425,10 @@ body.equip-chart-turned {
 
 .equip-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "meta"
-        "track";
-    align-items: center;
-    padding: 2px 0 0;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: stretch;
+    padding: 13px 0 15px;
     border-top: 1px solid var(--border-color);
 }
 
@@ -2439,7 +2437,10 @@ body.equip-chart-turned {
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-    grid-area: meta;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--background);
 }
 
 .equip-name {
@@ -2447,6 +2448,7 @@ body.equip-chart-turned {
     font-weight: 700;
     line-height: 1.25;
     color: var(--text-primary);
+    white-space: nowrap;
 }
 
 .equip-date {
@@ -2512,22 +2514,13 @@ body.equip-chart-turned {
 
 .equip-track {
     position: relative;
-    grid-area: track;
-    height: 38px;
-}
-
-.equip-year-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: #C5D0DA;
 }
 
 .equip-bar {
     position: absolute;
-    bottom: 15px;
+    top: 50%;
     height: 8px;
+    margin-top: -4px;
     background: var(--primary-color);
     border-radius: 999px;
     z-index: 1;
@@ -2570,23 +2563,6 @@ body.equip-chart-turned {
 
 .equip-bar.is-point::after {
     display: none;
-}
-
-@media (min-width: 840px) {
-    .equip-row {
-        grid-template-columns: 168px minmax(0, 1fr);
-        grid-template-areas: "meta track";
-        align-items: end;
-        column-gap: 10px;
-    }
-
-    .equip-meta {
-        padding-bottom: 14px;
-    }
-
-    .equip-row .equip-track {
-        height: 38px;
-    }
 }
 
 .equipment-list-grid {

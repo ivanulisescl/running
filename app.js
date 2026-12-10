@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.62'; // Versión actual de la app
+let currentAppVersion = '1.3.63'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -1739,12 +1739,8 @@ function renderEquipmentChart() {
     rows.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
     const firstYear = Number(rows[0].start.slice(0, 4));
     const lastYear = rows.reduce((max, row) => Math.max(max, Number(row.end.slice(0, 4))), firstYear);
-    const years = [];
-    for (let year = firstYear; year <= lastYear; year++) years.push(year);
     const rangeStart = `${firstYear}-01-01`;
     const rangeEnd = `${lastYear + 1}-01-01`;
-    const yearLines = years.map((_, index) => `<span class="equip-year-line" style="left:${(index / years.length) * 100}%"></span>`).join('')
-        + '<span class="equip-year-line" style="left:100%"></span>';
 
     const body = rows.map(row => {
         const startF = equipChartFraction(row.start, rangeStart, rangeEnd);
@@ -1770,7 +1766,6 @@ function renderEquipmentChart() {
                     <span class="equip-status ${row.inUse ? 'is-active' : 'is-retired'}">${status}</span>
                 </div>
                 <div class="equip-track">
-                    ${yearLines}
                     <div class="equip-bar${barClass}" style="left:${left}%;width:${width}%">
                         <span class="equip-date equip-date-start" data-start="${escapeHtml(startLabel)}" data-range="${escapeHtml(rangeLabel)}">${escapeHtml(startLabel)}</span>
                         ${endDate}
@@ -1798,6 +1793,8 @@ function renderEquipmentChart() {
     `;
     const turnBtn = host.querySelector('.equip-chart-turn');
     if (turnBtn) turnBtn.addEventListener('click', () => toggleEquipmentChartTurn());
+    const scroll = host.querySelector('.equip-chart-scroll');
+    if (scroll) scroll.addEventListener('scroll', () => layoutEquipChartDates(), { passive: true });
     layoutEquipChartDates();
     requestAnimationFrame(() => layoutEquipChartDates());
 }
@@ -1814,10 +1811,15 @@ function layoutEquipChartDates() {
         start.textContent = start.dataset.start || start.textContent;
         if (end) end.style.marginLeft = '';
         const track = bar.parentElement.getBoundingClientRect();
+        const meta = bar.closest('.equip-row').querySelector('.equip-meta').getBoundingClientRect();
+        const scroll = host.querySelector('.equip-chart-scroll').getBoundingClientRect();
+        const turned = host.classList.contains('is-turned');
+        const limitLeft = turned ? track.left : Math.max(track.left, meta.right);
+        const limitRight = turned ? track.right : Math.min(track.right, scroll.right);
         const clamp = (el) => {
             const box = el.getBoundingClientRect();
-            if (box.left < track.left) el.style.marginLeft = `${track.left - box.left}px`;
-            else if (box.right > track.right) el.style.marginLeft = `${track.right - box.right}px`;
+            if (box.left < limitLeft) el.style.marginLeft = `${limitLeft - box.left}px`;
+            else if (box.right > limitRight) el.style.marginLeft = `${limitRight - box.right}px`;
         };
         const overlaps = () => {
             if (!end) return false;
@@ -1843,8 +1845,8 @@ function layoutEquipChartDates() {
         if (km) {
             km.style.marginLeft = '';
             const box = km.getBoundingClientRect();
-            if (box.left < track.left) km.style.marginLeft = `${track.left - box.left}px`;
-            else if (box.right > track.right) km.style.marginLeft = `${track.right - box.right}px`;
+            if (box.left < limitLeft) km.style.marginLeft = `${limitLeft - box.left}px`;
+            else if (box.right > limitRight) km.style.marginLeft = `${limitRight - box.right}px`;
         }
     });
 }
