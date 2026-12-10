@@ -1,69 +1,1088 @@
 {
-  "version": "1.3.63",
+  "version": "1.3.64",
   "buildDate": "2026-12-10",
+  "releases": [
+    {
+      "version": "1.3.64",
+      "date": "2026-12-10",
+      "changes": [
+        "Opciones: men√∫ Versiones con los cambios de cada publicaci√≥n"
+      ]
+    },
+    {
+      "version": "1.3.63",
+      "date": "2026-12-10",
+      "changes": [
+        "Equipos: sin l√≠neas de a√±o, barra fina y nombre junto a la l√≠nea de vida"
+      ]
+    },
+    {
+      "version": "1.3.62",
+      "date": "2026-12-10",
+      "changes": [
+        "Equipos: gr√°fico m√°s compacto, sin escala de a√±os y t√≠tulo Gr√°fico de uso de zapatillas"
+      ]
+    },
+    {
+      "version": "1.3.61",
+      "date": "2026-12-09",
+      "changes": [
+        "Equipos: bot√≥n Girar y gr√°fico m√°s ancho"
+      ]
+    },
+    {
+      "version": "1.3.60",
+      "date": "2026-12-09",
+      "changes": [
+        "Equipos: gr√°fico con el inicio y el fin de uso de cada zapatilla"
+      ]
+    },
+    {
+      "version": "1.3.59",
+      "date": "2026-12-09",
+      "changes": [
+        "Carreras: bot√≥n Girar para ver el gr√°fico en horizontal"
+      ]
+    },
+    {
+      "version": "1.3.58",
+      "date": "2026-12-09",
+      "changes": [
+        "Carreras: el gr√°fico usa los colores de la app y gira con el m√≥vil"
+      ]
+    },
+    {
+      "version": "1.3.57",
+      "date": "2026-12-09",
+      "changes": [
+        "Carreras: gr√°fico con la l√≠nea de tiempo de las pruebas realizadas"
+      ]
+    },
+    {
+      "version": "1.3.56",
+      "date": "2026-11-30",
+      "changes": [
+        "Tabla real: columna Total con el n√∫mero de sesiones, distancia destacada y series sin la palabra Series"
+      ]
+    },
+    {
+      "version": "1.3.55",
+      "date": "2026-11-30",
+      "changes": [
+        "Historial y tabla real: desnivel por km; las series muestran su nota en la misma l√≠nea"
+      ]
+    },
+    {
+      "version": "1.3.54",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: la m√∫sica se pausa al abrir un v√≠deo"
+      ]
+    },
+    {
+      "version": "1.3.53",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: el bot√≥n omite el recuento cuando es 0"
+      ]
+    },
+    {
+      "version": "1.3.52",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: el bot√≥n muestra el recuento y queda inactivo si no hay im√°genes"
+      ]
+    },
+    {
+      "version": "1.3.51",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: el l√≠mite de los v√≠deos pasa a 50 MB"
+      ]
+    },
+    {
+      "version": "1.3.50",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: flechas por encima del men√∫ en el m√≥vil y subida de v√≠deos"
+      ]
+    },
+    {
+      "version": "1.3.49",
+      "date": "2026-11-16",
+      "changes": [
+        "Carreras: al a√±adir fotos ya se suben y se muestra el progreso"
+      ]
+    },
+    {
+      "version": "1.3.48",
+      "date": "2026-11-16",
+      "changes": [
+        "Galer√≠a: suena la pieza propia al abrir las fotos"
+      ]
+    },
+    {
+      "version": "1.3.47",
+      "date": "2026-11-16",
+      "changes": [
+        "Carreras: galer√≠a de fotos, carga al repositorio y m√∫sica al abrirla"
+      ]
+    },
+    {
+      "version": "1.3.46",
+      "date": "2026-11-05",
+      "changes": [
+        "Historial: la vista compacta es la predeterminada"
+      ]
+    },
+    {
+      "version": "1.3.45",
+      "date": "2026-11-04",
+      "changes": [
+        "Historial: vista compacta ampliada, p√≠ldoras por tipo y controles simplificados"
+      ]
+    },
+    {
+      "version": "1.3.44",
+      "date": "2026-11-04",
+      "changes": [
+        "Carreras: desniveles positivo y negativo en filas separadas"
+      ]
+    },
+    {
+      "version": "1.3.43",
+      "date": "2026-11-04",
+      "changes": [
+        "Carreras: desniveles positivo y negativo en las fichas; mejoras en formulario y estad√≠sticas"
+      ]
+    },
+    {
+      "version": "1.3.42",
+      "date": "2026-11-04",
+      "changes": [
+        "Equipo: nuevo icono de zapatilla de running"
+      ]
+    },
+    {
+      "version": "1.3.41",
+      "date": "2026-11-04",
+      "changes": [
+        "Nueva sesi√≥n: proponer el primer d√≠a libre de la semana del plan"
+      ]
+    },
+    {
+      "version": "1.3.40",
+      "date": "2026-11-04",
+      "changes": [
+        "Nueva sesi√≥n: asignar a planificaci√≥n (semana/d√≠a propuestos) al guardar"
+      ]
+    },
+    {
+      "version": "1.3.39",
+      "date": "2026-10-22",
+      "changes": [
+        "Peso: margen inferior en la gr√°fica cuando el m√≠nimo coincide con el eje"
+      ]
+    },
+    {
+      "version": "1.3.38",
+      "date": "2026-10-13",
+      "changes": [
+        "Estad√≠sticas: gr√°fica Desnivel total por a√±o, con etiquetas y sin leyenda ni rejilla en las gr√°ficas anuales"
+      ]
+    },
+    {
+      "version": "1.3.37",
+      "date": "2026-10-01",
+      "changes": [
+        "Aviso de nueva versi√≥n solo si version.json es m√°s reciente que la app"
+      ]
+    },
+    {
+      "version": "1.3.36",
+      "date": "2026-10-01",
+      "changes": [
+        "Cabecera: iconos unificados a 24 px; men√∫ anclado, estado de equipo y scroll de planificaci√≥n; aviso al subir el JSON"
+      ]
+    },
+    {
+      "version": "1.3.35",
+      "date": "2026-10-01",
+      "changes": [
+        "Cabecera: iconos, botones azules alineados a la izquierda, + circular centrado y Subir al repo junto a Fuerza"
+      ]
+    },
+    {
+      "version": "1.3.34",
+      "date": "2026-09-23",
+      "changes": [
+        "Token GitHub: copia en IndexedDB y almacenamiento persistente para que Chrome en Android no lo borre"
+      ]
+    },
+    {
+      "version": "1.3.33",
+      "date": "2026-09-22",
+      "changes": [
+        "Estad√≠sticas: km por a√±o en cada columna; porcentajes en Tipo de entrenamiento y Lugares"
+      ]
+    },
+    {
+      "version": "1.3.32",
+      "date": "2026-09-21",
+      "changes": [
+        "Estad√≠sticas: las gr√°ficas ya no se ensanchan ni se salen al elegir otro a√±o; foto Brooks Ghost Trail"
+      ]
+    },
+    {
+      "version": "1.3.31",
+      "date": "2026-09-18",
+      "changes": [
+        "Estad√≠sticas: Distancia total por a√±o primero; sin total en la gr√°fica por mes"
+      ]
+    },
+    {
+      "version": "1.3.30",
+      "date": "2026-09-18",
+      "changes": [
+        "Estad√≠sticas: km y horas en entero; total anual en gr√°fica por mes; nueva gr√°fica Distancia total (por a√±o)"
+      ]
+    },
+    {
+      "version": "1.3.29",
+      "date": "2026-06-01",
+      "changes": [
+        "R√©cords: edici√≥n, alta y eliminaci√≥n desde la app"
+      ]
+    },
+    {
+      "version": "1.3.28",
+      "date": "2026-05-21",
+      "changes": [
+        "Peso: eje vertical de la gr√°fica entre m√≠n/m√°x redondeados al m√∫ltiplo de 5 inferior y superior"
+      ]
+    },
+    {
+      "version": "1.3.27",
+      "date": "2026-05-21",
+      "changes": [
+        "Peso: botones Tabla y Gr√°fica junto a A√±adir (evoluci√≥n del peso en gr√°fico de l√≠nea)"
+      ]
+    },
+    {
+      "version": "1.3.26",
+      "date": "2026-04-22",
+      "changes": [
+        "Carreras: botones A√±adir marca/Editar corregidos para IDs de sesi√≥n no num√©ricos"
+      ]
+    },
+    {
+      "version": "1.3.25",
+      "date": "2026-04-07",
+      "changes": [
+        "Equipo: tallas por defecto para modelos conocidos (visible tras reset/sin importar JSON)"
+      ]
+    },
+    {
+      "version": "1.3.24",
+      "date": "2026-04-07",
+      "changes": [
+        "Equipo: nuevo campo talla en ficha y datos actualizados de zapatillas"
+      ]
+    },
+    {
+      "version": "1.3.23",
+      "date": "2026-04-07",
+      "changes": [
+        "Fuerza T√©cnica: un solo reproductor por ejercicio (quitada miniatura JPG duplicada)"
+      ]
+    },
+    {
+      "version": "1.3.22",
+      "date": "2026-04-07",
+      "changes": [
+        "Fuerza T√©cnica: im√°genes JPG en fuerza-photos y miniatura encima del v√≠deo en la pesta√±a"
+      ]
+    },
+    {
+      "version": "1.3.21",
+      "date": "2026-04-07",
+      "changes": [
+        "Fuerza T√©cnica: v√≠deos YouTube del plan (enlaces por ejercicio y bloque de semanas)"
+      ]
+    },
+    {
+      "version": "1.3.20",
+      "date": "2026-04-07",
+      "changes": [
+        "Fuerza: pesta√±a T√©cnica (bloques por semanas 1‚Äì4, 5‚Äì8, 9‚Äì12), temporizador 15 s e instrucciones del plan"
+      ]
+    },
+    {
+      "version": "1.3.19",
+      "date": "2026-04-07",
+      "changes": [
+        "Fuerza: enlace de v√≠deo corregido para Lumbar-patada crol (YouTube)"
+      ]
+    },
+    {
+      "version": "1.3.18",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: temporizador 30 s (iniciar/pausar/reiniciar), pitido al terminar y vibraci√≥n; pausa al salir de la secci√≥n"
+      ]
+    },
+    {
+      "version": "1.3.17",
+      "date": "2026-04-06",
+      "changes": [
+        "PWA: Service Worker con clients.claim() y comprobaci√≥n de actualizaci√≥n al volver a la app (facilita cargar la √∫ltima versi√≥n)"
+      ]
+    },
+    {
+      "version": "1.3.16",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: v√≠deos YouTube embebidos (carga al abrir pesta√±a); texto de series/tiempos bajo Abdomen/Piernas"
+      ]
+    },
+    {
+      "version": "1.3.15",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: im√°genes piernas en repositorio (semanas 1‚Äì12); cabeceras ¬´Semanas X‚ÄìY¬ª m√°s visibles"
+      ]
+    },
+    {
+      "version": "1.3.14",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: im√°genes de ejercicios en repositorio (abdomen 5‚Äì12); cabeceras de bloque ¬´Semanas X‚ÄìY¬ª"
+      ]
+    },
+    {
+      "version": "1.3.13",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: abdomen bloques semanas 5‚Äì8 y 9‚Äì12 (v√≠deos e im√°genes); quitado texto de pulsar imagen"
+      ]
+    },
+    {
+      "version": "1.3.12",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: piernas con cuatro ejercicios (semanas 5‚Äì8, v√≠deos YouTube + im√°genes); abdomen con texto de semanas 1‚Äì4"
+      ]
+    },
+    {
+      "version": "1.3.11",
+      "date": "2026-04-06",
+      "changes": [
+        "Fuerza: secci√≥n con Abdomen/Piernas; abdomen con cuatro ejercicios (nombre + imagen ? YouTube); carpeta fuerza-photos; SW sin cach√© de esas im√°genes"
+      ]
+    },
+    {
+      "version": "1.3.10",
+      "date": "2026-04-06",
+      "changes": [
+        "Equipos: inferir color Azules para Brooks Glycerine 23 (mismo criterio que Nimbus/Hokka); JSON sin campo color"
+      ]
+    },
+    {
+      "version": "1.3.9",
+      "date": "2026-04-06",
+      "changes": [
+        "Publicaci√≥n: bump para recarga PWA y cach√© en m√≥vil"
+      ]
+    },
+    {
+      "version": "1.3.8",
+      "date": "2026-04-06",
+      "changes": [
+        "Equipos: URL base de fotos corregida (rutas sin barra / index.html); SW no cachea fotos; fallback ruta relativa"
+      ]
+    },
+    {
+      "version": "1.3.7",
+      "date": "2026-04-06",
+      "changes": [
+        "Equipos: fotos desde red primero en Service Worker (evita Sin foto en m√≥vil); img sin lazy-load"
+      ]
+    },
+    {
+      "version": "1.3.6",
+      "date": "2026-03-25",
+      "changes": [
+        "Regla publica (Cursor): cada publicacion incrementa version",
+        "Estad√≠sticas: ritmo medio mm:ss; evoluci√≥n etiqueta mm:ss/km; sin Series en ritmo"
+      ]
+    },
+    {
+      "version": "1.3.5",
+      "date": "2026-03-19",
+      "changes": [
+        "aspa roja en Peso, r√©cord milla eliminado"
+      ]
+    },
+    {
+      "version": "1.3.4",
+      "date": "2026-03-19",
+      "changes": [
+        "Secci√≥n Peso"
+      ]
+    },
+    {
+      "version": "1.3.3",
+      "date": "2026-03-17",
+      "changes": [
+        "Subir al repositorio desde m√≥vil (GitHub API)"
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-03-12",
+      "changes": [
+        "planning sin autoscroll al alternar bloques"
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-03-12",
+      "changes": [
+        "resumen de planning con desnivel acumulado"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-03-12",
+      "changes": [
+        "mejoras Planning Tabla real y bump de version"
+      ]
+    },
+    {
+      "version": "1.2.56",
+      "date": "2026-03-12",
+      "changes": [
+        "Planning Tabla real y rango semanal mejorado"
+      ]
+    },
+    {
+      "version": "1.2.55",
+      "date": "2026-03-11",
+      "changes": [
+        "imagenes de equipo mas grandes"
+      ]
+    },
+    {
+      "version": "1.2.54",
+      "date": "2026-03-11",
+      "changes": [
+        "compatibilidad equipos legacy y bump version"
+      ]
+    },
+    {
+      "version": "1.2.53",
+      "date": "2026-03-11",
+      "changes": [
+        "normalizacion equipos y bump version"
+      ]
+    },
+    {
+      "version": "1.2.52",
+      "date": "2026-03-11",
+      "changes": [
+        "fix migracion equipos y bump version"
+      ]
+    },
+    {
+      "version": "1.2.51",
+      "date": "2026-03-11",
+      "changes": [
+        "Equipos color campo aparte, aspa en esquina, nueva foto Brooks"
+      ]
+    },
+    {
+      "version": "1.2.50",
+      "date": "2026-03-11",
+      "changes": [
+        "nombre centrado debajo de imagen en movil, imagen asics actualizada"
+      ]
+    },
+    {
+      "version": "1.2.49",
+      "date": "2026-03-11",
+      "changes": [
+        "vista m√≥vil ficha equipo corregida"
+      ]
+    },
+    {
+      "version": "1.2.48",
+      "date": "2026-03-11",
+      "changes": [
+        "fix carga fotos equipo"
+      ]
+    },
+    {
+      "version": "1.2.47",
+      "date": "2026-03-11",
+      "changes": [
+        "correcci√≥n URL base fotos equipo (pathname)"
+      ]
+    },
+    {
+      "version": "1.2.46",
+      "date": "2026-03-11",
+      "changes": [
+        "actualizaci√≥n de versi√≥n"
+      ]
+    },
+    {
+      "version": "1.2.45",
+      "date": "2026-03-11",
+      "changes": [
+        "Ruta fotos equipo corregida (GitHub Pages y subcarpetas)"
+      ]
+    },
+    {
+      "version": "1.2.44",
+      "date": "2026-03-11",
+      "changes": [
+        "Fotos de equipo desde carpeta equipment-photos (slug, JPG/WebP)"
+      ]
+    },
+    {
+      "version": "1.2.43",
+      "date": "2026-03-11",
+      "changes": [
+        "Carreras - campo Equipo (guardado en JSON, fallback a sesi√≥n)"
+      ]
+    },
+    {
+      "version": "1.2.42",
+      "date": "2026-02-26",
+      "changes": [
+        "Planificacion scroll automatico al pulsar botones"
+      ]
+    },
+    {
+      "version": "1.2.41",
+      "date": "2026-02-23",
+      "changes": [
+        "Boton Nueva sesion mismo formato, tamano mayor"
+      ]
+    },
+    {
+      "version": "1.2.40",
+      "date": "2026-02-18",
+      "changes": [
+        "Planificacion seleccion destacada, botones Resumen/Grafica/Tabla/Planning, bloques ocultos por defecto"
+      ]
+    },
+    {
+      "version": "1.2.39",
+      "date": "2026-02-18",
+      "changes": [
+        "Mejoras actualizacion en movil (SW cache no-store, desregistro y vaciado de caches)"
+      ]
+    },
+    {
+      "version": "1.2.38",
+      "date": "2026-02-18",
+      "changes": [
+        "Leyenda grafico planificacion fija abajo con recuadros y texto"
+      ]
+    },
+    {
+      "version": "1.2.37",
+      "date": "2026-02-18",
+      "changes": [
+        "Mejoras gr√°fico planificaci√≥n (tama√±o y leyenda m√°s clara)"
+      ]
+    },
+    {
+      "version": "1.2.36",
+      "date": "2026-02-18",
+      "changes": [
+        "Planificacion tabla columna Sem. en movil"
+      ]
+    },
+    {
+      "version": "1.2.35",
+      "date": "2026-02-18",
+      "changes": [
+        "Planificacion Ver tabla con total planificacion"
+      ]
+    },
+    {
+      "version": "1.2.34",
+      "date": "2026-02-15",
+      "changes": [
+        "grafico Lugares en Estadisticas; vista compacta una linea fecha y km"
+      ]
+    },
+    {
+      "version": "1.2.33",
+      "date": "2026-02-15",
+      "changes": [
+        "Estadisticas orden y titulo Actividades; Historial compacta sin editar/eliminar, fecha y fila localidad+km"
+      ]
+    },
+    {
+      "version": "1.2.32",
+      "date": "2026-02-13",
+      "changes": [
+        "equipo barra porcentaje y texto Limite xx km"
+      ]
+    },
+    {
+      "version": "1.2.31",
+      "date": "2026-02-13",
+      "changes": [
+        "equipo movil Kilometros y N¬∫ actividades en una linea cada uno"
+      ]
+    },
+    {
+      "version": "1.2.30",
+      "date": "2026-02-13",
+      "changes": [
+        "barra progreso equipo mas visible en PC y movil"
+      ]
+    },
+    {
+      "version": "1.2.29",
+      "date": "2026-02-13",
+      "changes": [
+        "equipo Limite km, barra progreso, N¬∫ actividades, ocultar Limite km en ficha"
+      ]
+    },
+    {
+      "version": "1.2.28",
+      "date": "2026-02-13",
+      "changes": [
+        "equipo Desde en JSON, export/import/reset"
+      ]
+    },
+    {
+      "version": "1.2.27",
+      "date": "2026-02-12",
+      "changes": [
+        "reset desde repo actualiza planificacion"
+      ]
+    },
+    {
+      "version": "1.2.26",
+      "date": "2026-02-12",
+      "changes": [
+        "desnivel positivo en blanco, mejoras grafica planificacion"
+      ]
+    },
+    {
+      "version": "1.2.25",
+      "date": "2026-02-12",
+      "changes": [
+        "gr√°fica resumen planificaci√≥n (km planificado/realizado y diferencia %)"
+      ]
+    },
+    {
+      "version": "1.2.24",
+      "date": "2026-02-12",
+      "changes": [
+        "planificacion movil y texto"
+      ]
+    },
+    {
+      "version": "1.2.23",
+      "date": "2026-02-12",
+      "changes": [
+        "plan base 12 sem y minimos por dia"
+      ]
+    },
+    {
+      "version": "1.2.22",
+      "date": "2026-02-11",
+      "changes": [
+        "fix planificaci√≥n"
+      ]
+    },
+    {
+      "version": "1.2.21",
+      "date": "2026-02-11",
+      "changes": [
+        "planificaci√≥n semanal editable"
+      ]
+    },
+    {
+      "version": "1.2.20",
+      "date": "2026-02-11",
+      "changes": [
+        "carreras en m??vil (distancia + ritmo compacto)"
+      ]
+    },
+    {
+      "version": "1.2.19",
+      "date": "2026-02-11",
+      "changes": [
+        "forzar carga de styles.css nuevo"
+      ]
+    },
+    {
+      "version": "1.2.18",
+      "date": "2026-02-11",
+      "changes": [
+        "carreras m??s legibles en m??vil"
+      ]
+    },
+    {
+      "version": "1.2.17",
+      "date": "2026-02-11",
+      "changes": [
+        "localizar carreras por campo localizacion"
+      ]
+    },
+    {
+      "version": "1.2.16",
+      "date": "2026-02-11",
+      "changes": [
+        "ritmo mm:ss en carreras"
+      ]
+    },
+    {
+      "version": "1.2.15",
+      "date": "2026-02-11",
+      "changes": [
+        "mostrar Localidad en fichas de sesi??n"
+      ]
+    },
+    {
+      "version": "1.2.14",
+      "date": "2026-02-11",
+      "changes": [
+        "unificar datos en runmetrics.json"
+      ]
+    },
+    {
+      "version": "1.2.13",
+      "date": "2026-02-11",
+      "changes": [
+        "resetear trae records y scroll en header"
+      ]
+    },
+    {
+      "version": "1.2.12",
+      "date": "2026-02-11",
+      "changes": [
+        "actividades + export/import unificado"
+      ]
+    },
+    {
+      "version": "1.2.11",
+      "date": "2026-02-11",
+      "changes": [
+        "estad√≠sticas por mes con a√±o"
+      ]
+    },
+    {
+      "version": "1.2.10",
+      "date": "2026-02-11",
+      "changes": [
+        "r√©cords en records.json + importar/exportar"
+      ]
+    },
+    {
+      "version": "1.2.9",
+      "date": "2026-02-11",
+      "changes": [
+        "campo Distancia (km) acepta 2 decimales"
+      ]
+    },
+    {
+      "version": "1.2.8",
+      "date": "2026-02-11",
+      "changes": [
+        "% tras puesto categor√≠a en ficha carreras"
+      ]
+    },
+    {
+      "version": "1.2.7",
+      "date": "2026-02-11",
+      "changes": [
+        "Resetear trae sesiones y carreras del repositorio"
+      ]
+    },
+    {
+      "version": "1.2.6",
+      "date": "2026-02-11",
+      "changes": [
+        "Ficha carreras nombre azul, km rojo, Tiempo:, % puesto general"
+      ]
+    },
+    {
+      "version": "1.2.5",
+      "date": "2026-02-11",
+      "changes": [
+        "Fichas carreras con nombre resaltado, ritmo mm:ss, logo mas grande"
+      ]
+    },
+    {
+      "version": "1.2.4",
+      "date": "2026-02-11",
+      "changes": [
+        "marcas.json -> carreras.json, boton Carreras, Exportar/Importar carreras"
+      ]
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-02-10",
+      "changes": [
+        "Marcas - campo Participantes categoria"
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-02-10",
+      "changes": [
+        "Opciones - boton Exportar marcas"
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-02-10",
+      "changes": [
+        "marcas.json con ids de sesiones tipo carrera"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-02-10",
+      "changes": [
+        "Marcas - mejores marcas por carrera, boton Marcas y marcas.json"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-02-10",
+      "changes": [
+        "Filtro por tipo en historial de sesiones"
+      ]
+    },
+    {
+      "version": "1.0.27",
+      "date": "2026-02-10",
+      "changes": [
+        "Logo encima del nombre, tamano reducido"
+      ]
+    },
+    {
+      "version": "1.0.26",
+      "date": "2026-02-10",
+      "changes": [
+        "Logo en cabecera encima del nombre"
+      ]
+    },
+    {
+      "version": "1.0.25",
+      "date": "2026-02-10",
+      "changes": [
+        "RunMetrics, iconos PWA actualizados"
+      ]
+    },
+    {
+      "version": "1.0.24",
+      "date": "2026-02-10",
+      "changes": [
+        "Distancia total con 1 mes = ultimas 4 semanas"
+      ]
+    },
+    {
+      "version": "1.0.23",
+      "date": "2026-02-10",
+      "changes": [
+        "Grafico Distancia total, campo Localizacion, sessions con localizacion"
+      ]
+    },
+    {
+      "version": "1.0.22",
+      "date": "2026-02-10",
+      "changes": [
+        "Tipos Entrenamiento, Series, Carrera; sessions.json y app actualizados"
+      ]
+    },
+    {
+      "version": "1.0.21",
+      "date": "2026-02-10",
+      "changes": [
+        "Resetear usa sessions.json si data/sessions.json esta vacio"
+      ]
+    },
+    {
+      "version": "1.0.20",
+      "date": "2026-02-10",
+      "changes": [
+        "Forzar actualizacion con cache-bust para que en PC quede en 20"
+      ]
+    },
+    {
+      "version": "1.0.19",
+      "date": "2026-02-10",
+      "changes": [
+        "Movil historial botones bajo titulo, compacta solo iconos"
+      ]
+    },
+    {
+      "version": "1.0.18",
+      "date": "2026-02-10",
+      "changes": [
+        "RunCode, PWA Trainer"
+      ]
+    },
+    {
+      "version": "1.0.17",
+      "date": "2026-02-10",
+      "changes": [
+        "Historial vista Detallada y Compacta"
+      ]
+    },
+    {
+      "version": "1.0.16",
+      "date": "2026-02-10",
+      "changes": [
+        "Tiempo en blanco, aviso actualizacion sin recarga, botones pill"
+      ]
+    },
+    {
+      "version": "1.0.15",
+      "date": "2026-02-10",
+      "changes": [
+        "Nav por secciones, boton Nueva sesion verde pill, combos y grafico desnivel"
+      ]
+    },
+    {
+      "version": "1.0.14",
+      "date": "2026-02-10",
+      "changes": [
+        "SW shell siempre desde red, version estable"
+      ]
+    },
+    {
+      "version": "1.0.13",
+      "date": "2026-02-10",
+      "changes": [
+        "Equipo en fichas, merge actualiza equipo desde JSON"
+      ]
+    },
+    {
+      "version": "1.0.12",
+      "date": "2026-02-09",
+      "changes": [
+        "Bot√≥n Resetear en Opciones, version.json sin cach√©"
+      ]
+    },
+    {
+      "version": "1.0.11",
+      "date": "2026-02-09",
+      "changes": [
+        "Equipo en historial, asignacion equipos en sessions.json"
+      ]
+    },
+    {
+      "version": "1.0.10",
+      "date": "2026-02-09",
+      "changes": [
+        "Secci√≥n Equipos, km y actividades calculados, mejoras UI"
+      ]
+    },
+    {
+      "version": "1.0.9",
+      "date": "2026-02-09",
+      "changes": [
+        "Filtros de per√≠odo y gr√°ficas interactivas en estad√≠sticas"
+      ]
+    },
+    {
+      "version": "1.0.8",
+      "date": "2026-02-09",
+      "changes": [
+        "Botones de navegaci√≥n, mejoras de dise√±o y UX"
+      ]
+    },
+    {
+      "version": "1.0.7",
+      "date": "2026-02-09",
+      "changes": [
+        "Edici√≥n de sesiones, bot√≥n Nueva sesi√≥n, lugar destacado y mejoras UX"
+      ]
+    },
+    {
+      "version": "1.0.6",
+      "date": "2026-02-09",
+      "changes": [
+        "Etiquetas h/m/s dentro de los inputs de tiempo"
+      ]
+    }
+  ],
   "changelog": [
-    "Equipos: sin lÌneas de aÒo, barra fina y nombre junto a la lÌnea de vida",
-    "Equipos: gr·fico m·s compacto, sin escala de aÒos y tÌtulo Gr·fico de uso de zapatillas",
-    "Equipos: botÛn Girar y gr·fico m·s ancho",
-    "Equipos: gr·fico con el inicio y el fin de uso de cada zapatilla",
-    "Carreras: botÛn Girar para ver el gr·fico en horizontal",
-    "Carreras: el gr·fico usa los colores de la app y gira con el mÛvil",
-    "Carreras: gr·fico con la lÌnea de tiempo de las pruebas realizadas",
-    "Tabla real: columna Total con el n˙mero de sesiones, distancia destacada y series sin la palabra Series",
-    "Historial y tabla real: desnivel por km; las series muestran su nota en la misma lÌnea",
-    "GalerÌa: la m˙sica se pausa al abrir un vÌdeo",
-    "GalerÌa: el botÛn omite el recuento cuando es 0",
-    "GalerÌa: el botÛn muestra el recuento y queda inactivo si no hay im·genes",
-    "GalerÌa: el lÌmite de los vÌdeos pasa a 50 MB",
-    "GalerÌa: flechas por encima del men˙ en el mÛvil y subida de vÌdeos",
-    "Carreras: al aÒadir fotos ya se suben y se muestra el progreso",
-    "GalerÌa: suena la pieza propia al abrir las fotos",
-    "Carreras: galerÌa de fotos, carga al repositorio y m˙sica al abrirla",
+    "Opciones: men√∫ Versiones con los cambios de cada publicaci√≥n",
+    "Equipos: sin l√≠neas de a√±o, barra fina y nombre junto a la l√≠nea de vida",
+    "Equipos: gr√°fico m√°s compacto, sin escala de a√±os y t√≠tulo Gr√°fico de uso de zapatillas",
+    "Equipos: bot√≥n Girar y gr√°fico m√°s ancho",
+    "Equipos: gr√°fico con el inicio y el fin de uso de cada zapatilla",
+    "Carreras: bot√≥n Girar para ver el gr√°fico en horizontal",
+    "Carreras: el gr√°fico usa los colores de la app y gira con el m√≥vil",
+    "Carreras: gr√°fico con la l√≠nea de tiempo de las pruebas realizadas",
+    "Tabla real: columna Total con el n√∫mero de sesiones, distancia destacada y series sin la palabra Series",
+    "Historial y tabla real: desnivel por km; las series muestran su nota en la misma l√≠nea",
+    "Galer√≠a: la m√∫sica se pausa al abrir un v√≠deo",
+    "Galer√≠a: el bot√≥n omite el recuento cuando es 0",
+    "Galer√≠a: el bot√≥n muestra el recuento y queda inactivo si no hay im√°genes",
+    "Galer√≠a: el l√≠mite de los v√≠deos pasa a 50 MB",
+    "Galer√≠a: flechas por encima del men√∫ en el m√≥vil y subida de v√≠deos",
+    "Carreras: al a√±adir fotos ya se suben y se muestra el progreso",
+    "Galer√≠a: suena la pieza propia al abrir las fotos",
+    "Carreras: galer√≠a de fotos, carga al repositorio y m√∫sica al abrirla",
     "Historial: la vista compacta es la predeterminada",
-    "Historial: vista compacta ampliada, pÌldoras por tipo y controles simplificados",
+    "Historial: vista compacta ampliada, p√≠ldoras por tipo y controles simplificados",
     "Carreras: desniveles positivo y negativo en filas separadas",
-    "Carreras: desniveles positivo y negativo en las fichas; mejoras en formulario y estadÌsticas",
+    "Carreras: desniveles positivo y negativo en las fichas; mejoras en formulario y estad√≠sticas",
     "Equipo: nuevo icono de zapatilla de running",
-    "Nueva sesiÛn: proponer el primer dÌa libre de la semana del plan",
-    "Nueva sesiÛn: asignar a planificaciÛn (semana/dÌa propuestos) al guardar",
-    "Peso: margen inferior en la gr·fica cuando el mÌnimo coincide con el eje",
-    "EstadÌsticas: gr·fica Desnivel total por aÒo, con etiquetas y sin leyenda ni rejilla en las gr·ficas anuales",
-    "Aviso de nueva versiÛn solo si version.json es m·s reciente que la app",
-    "Cabecera: iconos unificados a 24 px; men˙ anclado, estado de equipo y scroll de planificaciÛn; aviso al subir el JSON",
+    "Nueva sesi√≥n: proponer el primer d√≠a libre de la semana del plan",
+    "Nueva sesi√≥n: asignar a planificaci√≥n (semana/d√≠a propuestos) al guardar",
+    "Peso: margen inferior en la gr√°fica cuando el m√≠nimo coincide con el eje",
+    "Estad√≠sticas: gr√°fica Desnivel total por a√±o, con etiquetas y sin leyenda ni rejilla en las gr√°ficas anuales",
+    "Aviso de nueva versi√≥n solo si version.json es m√°s reciente que la app",
+    "Cabecera: iconos unificados a 24 px; men√∫ anclado, estado de equipo y scroll de planificaci√≥n; aviso al subir el JSON",
     "Cabecera: iconos, botones azules alineados a la izquierda, + circular centrado y Subir al repo junto a Fuerza",
     "Token GitHub: copia en IndexedDB y almacenamiento persistente para que Chrome en Android no lo borre",
-    "EstadÌsticas: km por aÒo en cada columna; porcentajes en Tipo de entrenamiento y Lugares",
-    "EstadÌsticas: las gr·ficas ya no se ensanchan ni se salen al elegir otro aÒo; foto Brooks Ghost Trail",
-    "EstadÌsticas: Distancia total por aÒo primero; sin total en la gr·fica por mes",
-    "EstadÌsticas: km y horas en entero; total anual en gr·fica por mes; nueva gr·fica Distancia total (por aÒo)",
-    "RÈcords: ediciÛn, alta y eliminaciÛn desde la app",
-    "Peso: eje vertical de la gr·fica entre mÌn/m·x redondeados al m˙ltiplo de 5 inferior y superior",
-    "Peso: botones Tabla y Gr·fica junto a AÒadir (evoluciÛn del peso en gr·fico de lÌnea)",
-    "Carreras: botones AÒadir marca/Editar corregidos para IDs de sesiÛn no numÈricos",
+    "Estad√≠sticas: km por a√±o en cada columna; porcentajes en Tipo de entrenamiento y Lugares",
+    "Estad√≠sticas: las gr√°ficas ya no se ensanchan ni se salen al elegir otro a√±o; foto Brooks Ghost Trail",
+    "Estad√≠sticas: Distancia total por a√±o primero; sin total en la gr√°fica por mes",
+    "Estad√≠sticas: km y horas en entero; total anual en gr√°fica por mes; nueva gr√°fica Distancia total (por a√±o)",
+    "R√©cords: edici√≥n, alta y eliminaci√≥n desde la app",
+    "Peso: eje vertical de la gr√°fica entre m√≠n/m√°x redondeados al m√∫ltiplo de 5 inferior y superior",
+    "Peso: botones Tabla y Gr√°fica junto a A√±adir (evoluci√≥n del peso en gr√°fico de l√≠nea)",
+    "Carreras: botones A√±adir marca/Editar corregidos para IDs de sesi√≥n no num√©ricos",
     "Equipo: tallas por defecto para modelos conocidos (visible tras reset/sin importar JSON)",
     "Equipo: nuevo campo talla en ficha y datos actualizados de zapatillas",
-    "Fuerza TÈcnica: un solo reproductor por ejercicio (quitada miniatura JPG duplicada)",
-    "Fuerza TÈcnica: im·genes JPG en fuerza-photos y miniatura encima del vÌdeo en la pestaÒa",
-    "Fuerza TÈcnica: vÌdeos YouTube del plan (enlaces por ejercicio y bloque de semanas)",
-    "Fuerza: pestaÒa TÈcnica (bloques por semanas 1ñ4, 5ñ8, 9ñ12), temporizador 15 s e instrucciones del plan",
-    "Fuerza: enlace de vÌdeo corregido para Lumbar-patada crol (YouTube)",
-    "Fuerza: temporizador 30 s (iniciar/pausar/reiniciar), pitido al terminar y vibraciÛn; pausa al salir de la secciÛn",
-    "PWA: Service Worker con clients.claim() y comprobaciÛn de actualizaciÛn al volver a la app (facilita cargar la ˙ltima versiÛn)",
-    "Fuerza: vÌdeos YouTube embebidos (carga al abrir pestaÒa); texto de series/tiempos bajo Abdomen/Piernas",
-    "Fuerza: im·genes piernas en repositorio (semanas 1ñ12); cabeceras ´Semanas XñYª m·s visibles",
-    "Fuerza: im·genes de ejercicios en repositorio (abdomen 5ñ12); cabeceras de bloque ´Semanas XñYª",
-    "Fuerza: abdomen bloques semanas 5ñ8 y 9ñ12 (vÌdeos e im·genes); quitado texto de pulsar imagen",
-    "Fuerza: piernas con cuatro ejercicios (semanas 5ñ8, vÌdeos YouTube + im·genes); abdomen con texto de semanas 1ñ4",
-    "Fuerza: secciÛn con Abdomen/Piernas; abdomen con cuatro ejercicios (nombre + imagen ? YouTube); carpeta fuerza-photos; SW sin cachÈ de esas im·genes",
+    "Fuerza T√©cnica: un solo reproductor por ejercicio (quitada miniatura JPG duplicada)",
+    "Fuerza T√©cnica: im√°genes JPG en fuerza-photos y miniatura encima del v√≠deo en la pesta√±a",
+    "Fuerza T√©cnica: v√≠deos YouTube del plan (enlaces por ejercicio y bloque de semanas)",
+    "Fuerza: pesta√±a T√©cnica (bloques por semanas 1‚Äì4, 5‚Äì8, 9‚Äì12), temporizador 15 s e instrucciones del plan",
+    "Fuerza: enlace de v√≠deo corregido para Lumbar-patada crol (YouTube)",
+    "Fuerza: temporizador 30 s (iniciar/pausar/reiniciar), pitido al terminar y vibraci√≥n; pausa al salir de la secci√≥n",
+    "PWA: Service Worker con clients.claim() y comprobaci√≥n de actualizaci√≥n al volver a la app (facilita cargar la √∫ltima versi√≥n)",
+    "Fuerza: v√≠deos YouTube embebidos (carga al abrir pesta√±a); texto de series/tiempos bajo Abdomen/Piernas",
+    "Fuerza: im√°genes piernas en repositorio (semanas 1‚Äì12); cabeceras ¬´Semanas X‚ÄìY¬ª m√°s visibles",
+    "Fuerza: im√°genes de ejercicios en repositorio (abdomen 5‚Äì12); cabeceras de bloque ¬´Semanas X‚ÄìY¬ª",
+    "Fuerza: abdomen bloques semanas 5‚Äì8 y 9‚Äì12 (v√≠deos e im√°genes); quitado texto de pulsar imagen",
+    "Fuerza: piernas con cuatro ejercicios (semanas 5‚Äì8, v√≠deos YouTube + im√°genes); abdomen con texto de semanas 1‚Äì4",
+    "Fuerza: secci√≥n con Abdomen/Piernas; abdomen con cuatro ejercicios (nombre + imagen ? YouTube); carpeta fuerza-photos; SW sin cach√© de esas im√°genes",
     "Equipos: inferir color Azules para Brooks Glycerine 23 (mismo criterio que Nimbus/Hokka); JSON sin campo color",
-    "PublicaciÛn: bump para recarga PWA y cachÈ en mÛvil",
+    "Publicaci√≥n: bump para recarga PWA y cach√© en m√≥vil",
     "Equipos: URL base de fotos corregida (rutas sin barra / index.html); SW no cachea fotos; fallback ruta relativa",
-    "Equipos: fotos desde red primero en Service Worker (evita Sin foto en mÛvil); img sin lazy-load",
+    "Equipos: fotos desde red primero en Service Worker (evita Sin foto en m√≥vil); img sin lazy-load",
     "Regla publica (Cursor): cada publicacion incrementa version",
-    "EstadÌsticas: ritmo medio mm:ss; evoluciÛn etiqueta mm:ss/km; sin Series en ritmo",
-    "Peso: aspa roja en lugar de botÛn Eliminar; rÈcord milla eliminado",
-    "Peso: secciÛn para registrar peso en kg con tabla y AÒadir",
-    "Opciones: Subir al repositorio desde mÛvil (GitHub Contents API + token)",
+    "Estad√≠sticas: ritmo medio mm:ss; evoluci√≥n etiqueta mm:ss/km; sin Series en ritmo",
+    "Peso: aspa roja en lugar de bot√≥n Eliminar; r√©cord milla eliminado",
+    "Peso: secci√≥n para registrar peso en kg con tabla y A√±adir",
+    "Opciones: Subir al repositorio desde m√≥vil (GitHub Contents API + token)",
     "Planning: eliminados saltos de scroll al alternar bloques",
     "Planning: resumen con desnivel acumulado (+ en verde, - en rojo)",
     "Planning: Tabla real mejorada (tipo de sesion por dia y rango en dos lineas Del DD/MM / al DD/MM)",
@@ -73,115 +1092,111 @@
     "Equipos: normalizacion extra para evitar duplicado name+color y recuperar foto/km/actividades",
     "Equipos: correccion migracion de color/nombre (sin perder fotos, km y actividades)",
     "Equipos: color como campo aparte en JSON (name sin color)",
-    "Equipos: nombre centrado debajo de la imagen en mÛvil",
-    "Equipos: vista mÛvil corregida (foto arriba, sin desborde)",
+    "Equipos: nombre centrado debajo de la imagen en m√≥vil",
+    "Equipos: vista m√≥vil corregida (foto arriba, sin desborde)",
     "Equipos: fallback robusto de imagen (.jpg -> .webp -> Sin foto)",
-    "Equipos: correcciÛn URL base de fotos (pathname) para GitHub Pages sin barra final",
-    "Equipos: URL de fotos con new URL() y cache-bust; m·s fotos en equipment-photos",
+    "Equipos: correcci√≥n URL base de fotos (pathname) para GitHub Pages sin barra final",
+    "Equipos: URL de fotos con new URL() y cache-bust; m√°s fotos en equipment-photos",
     "Equipos: ruta de fotos corregida para GitHub Pages y subcarpetas",
-    "Equipos: foto en ficha desde carpeta equipment-photos (nombre = slug del equipo, JPG o WebP 96◊96 px)",
-    "Carreras: campo Equipo (con quÈ corriste), guardado en JSON y fallback a equipo de la sesiÛn",
-    "PlanificaciÛn: scroll autom·tico al pulsar Resumen/Gr·fica/Tabla/Planning",
-    "BotÛn Nueva sesiÛn: mismo formato que el resto, tamaÒo mayor, texto ? Nueva sesiÛn ?",
-    "PlanificaciÛn: selecciÛn destacada, botones Resumen/Gr·fica/Tabla/Planning (bloques ocultos por defecto)",
-    "ActualizaciÛn en mÛvil: SW con cache no-store para shell, desregistro y vaciado de cachÈs al pulsar Actualizar",
-    "PlanificaciÛn: leyenda del gr·fico fija en la parte inferior con recuadros y texto (Km planificado, Km realizado, Diferencia %)",
-    "PlanificaciÛn: gr·fico resumen mejorado (mayor tamaÒo, leyenda m·s clara con etiquetas explÌcitas)",
-    "PlanificaciÛn tabla: columna Sem. para mejor cabida en mÛvil",
-    "PlanificaciÛn: botÛn Ver tabla con km por semana/dÌa y total planificaciÛn",
-    "EstadÌsticas: gr·fico Lugares (quesito) despuÈs de Tipo de entrenamiento",
-    "Historial vista compacta: una lÌnea fecha y km, sin localidad",
-    "EstadÌsticas: Actividades despuÈs de Desnivel acumulado; tÌtulo Actividades sin (mes en curso)",
+    "Equipos: foto en ficha desde carpeta equipment-photos (nombre = slug del equipo, JPG o WebP 96√ó96 px)",
+    "Carreras: campo Equipo (con qu√© corriste), guardado en JSON y fallback a equipo de la sesi√≥n",
+    "Planificaci√≥n: scroll autom√°tico al pulsar Resumen/Gr√°fica/Tabla/Planning",
+    "Bot√≥n Nueva sesi√≥n: mismo formato que el resto, tama√±o mayor, texto ? Nueva sesi√≥n ?",
+    "Planificaci√≥n: selecci√≥n destacada, botones Resumen/Gr√°fica/Tabla/Planning (bloques ocultos por defecto)",
+    "Actualizaci√≥n en m√≥vil: SW con cache no-store para shell, desregistro y vaciado de cach√©s al pulsar Actualizar",
+    "Planificaci√≥n: leyenda del gr√°fico fija en la parte inferior con recuadros y texto (Km planificado, Km realizado, Diferencia %)",
+    "Planificaci√≥n: gr√°fico resumen mejorado (mayor tama√±o, leyenda m√°s clara con etiquetas expl√≠citas)",
+    "Planificaci√≥n tabla: columna Sem. para mejor cabida en m√≥vil",
+    "Planificaci√≥n: bot√≥n Ver tabla con km por semana/d√≠a y total planificaci√≥n",
+    "Estad√≠sticas: gr√°fico Lugares (quesito) despu√©s de Tipo de entrenamiento",
+    "Historial vista compacta: una l√≠nea fecha y km, sin localidad",
+    "Estad√≠sticas: Actividades despu√©s de Desnivel acumulado; t√≠tulo Actividades sin (mes en curso)",
     "Historial vista compacta: sin Editar/Eliminar; fila fecha, fila localidad y km",
-    "Equipo: porcentaje en barra de progreso, texto LÌmite: xx km",
-    "Equipo (mÛvil): KilÛmetros y N∫ actividades en una lÌnea cada uno",
-    "Equipo: barra de progreso m·s visible en PC y mÛvil (CSS)",
-    "Equipo: LÌmite km, barra de progreso, N∫ actividades en JSON; oculto LÌmite km en ficha",
+    "Equipo: porcentaje en barra de progreso, texto L√≠mite: xx km",
+    "Equipo (m√≥vil): Kil√≥metros y N¬∫ actividades en una l√≠nea cada uno",
+    "Equipo: barra de progreso m√°s visible en PC y m√≥vil (CSS)",
+    "Equipo: L√≠mite km, barra de progreso, N¬∫ actividades en JSON; oculto L√≠mite km en ficha",
     "Equipo: campo Desde (fecha de uso), orden por fecha, incluido en runmetrics.json",
-    "Resetear desde repositorio: ahora actualiza tambiÈn la planificaciÛn",
-    "EstadÌsticas: desnivel positivo en blanco (antes verde)",
-    "PlanificaciÛn: gr·fica resumen por semana (km planificado, realizado y diferencia %)",
-    "PlanificaciÛn: vista mÛvil optimizada; eliminado texto bajo Generar plan base",
-    "PlanificaciÛn: plan base 12 sem ◊ 3 dÌas (media maratÛn), mÌnimos 5/6 km por dÌa",
-    "PlanificaciÛn: corregido el botÛn Nueva (fallo en generaciÛn de plan base)",
-    "PlanificaciÛn: plan por semanas editable, asignaciÛn de sesiones reales a cada dÌa planificado",
-    "Carreras (mÛvil): distancia en formato 'Distancia: XX km' y ritmo con /km m·s compacto",
-    "Cache: bust de styles.css para asegurar que mÛvil carga el CSS nuevo",
-    "Carreras (mÛvil): km/tiempo/ritmo m·s destacados y en lÌneas separadas",
-    "Carreras: usar localizacion antes que Localidad (evita 'Media' cuando hay ubicaciÛn real)",
+    "Resetear desde repositorio: ahora actualiza tambi√©n la planificaci√≥n",
+    "Estad√≠sticas: desnivel positivo en blanco (antes verde)",
+    "Planificaci√≥n: gr√°fica resumen por semana (km planificado, realizado y diferencia %)",
+    "Planificaci√≥n: vista m√≥vil optimizada; eliminado texto bajo Generar plan base",
+    "Planificaci√≥n: plan base 12 sem √ó 3 d√≠as (media marat√≥n), m√≠nimos 5/6 km por d√≠a",
+    "Planificaci√≥n: corregido el bot√≥n Nueva (fallo en generaci√≥n de plan base)",
+    "Planificaci√≥n: plan por semanas editable, asignaci√≥n de sesiones reales a cada d√≠a planificado",
+    "Carreras (m√≥vil): distancia en formato 'Distancia: XX km' y ritmo con /km m√°s compacto",
+    "Cache: bust de styles.css para asegurar que m√≥vil carga el CSS nuevo",
+    "Carreras (m√≥vil): km/tiempo/ritmo m√°s destacados y en l√≠neas separadas",
+    "Carreras: usar localizacion antes que Localidad (evita 'Media' cuando hay ubicaci√≥n real)",
     "Carreras: mostrar ritmo en tarjeta (mm:ss /km)",
     "Historial: las fichas muestran la Localidad (campo Localidad de runmetrics.json)",
-    "Datos: unificaciÛn total en runmetrics.json (sesiones, carreras y rÈcords). Exportar/Importar/Resetear usan solo ese archivo",
+    "Datos: unificaci√≥n total en runmetrics.json (sesiones, carreras y r√©cords). Exportar/Importar/Resetear usan solo ese archivo",
     "Header: al abrir secciones (excepto Opciones) hace scroll al apartado",
-    "Resetear: tambiÈn trae rÈcords del repositorio",
-    "EstadÌsticas: gr·fico Actividades (km por dÌa) con selector de mes",
-    "Opciones: Exportar/Importar unificado (sesiones, carreras, rÈcords) con reemplazo total al importar",
-    "EstadÌsticas: gr·ficos por mes con selector de aÒo (Distancia, Desnivel, Ritmo) y Tipo por aÒo",
-    "RÈcords: secciÛn + Importar/Exportar (incluido en runmetrics.json)",
+    "Resetear: tambi√©n trae r√©cords del repositorio",
+    "Estad√≠sticas: gr√°fico Actividades (km por d√≠a) con selector de mes",
+    "Opciones: Exportar/Importar unificado (sesiones, carreras, r√©cords) con reemplazo total al importar",
+    "Estad√≠sticas: gr√°ficos por mes con selector de a√±o (Distancia, Desnivel, Ritmo) y Tipo por a√±o",
+    "R√©cords: secci√≥n + Importar/Exportar (incluido en runmetrics.json)",
     "Carreras: lugar destacado con icono ??",
     "Sesiones: campo Distancia (km) acepta 2 decimales",
-    "Ficha carreras: % tras puesto categorÌa (cuando hay participantes categorÌa)",
+    "Ficha carreras: % tras puesto categor√≠a (cuando hay participantes categor√≠a)",
     "Resetear: trae datos del repositorio",
     "Ficha carreras: nombre en azul, km en rojo, Tiempo: prefix, % tras puesto general",
-    "Fichas carreras: nombre (nota) resaltado, diseÒo reordenado; ritmo en sesiones mm:ss; logo m·s grande",
-    "Marcas: renombrado a Carreras; botÛn Carreras",
-    "Marcas: campo Participantes categorÌa en JSON y formularios",
-    "Opciones: botÛn Exportar marcas (descarga marcas.json)",
+    "Fichas carreras: nombre (nota) resaltado, dise√±o reordenado; ritmo en sesiones mm:ss; logo m√°s grande",
+    "Marcas: renombrado a Carreras; bot√≥n Carreras",
+    "Marcas: campo Participantes categor√≠a en JSON y formularios",
+    "Opciones: bot√≥n Exportar marcas (descarga marcas.json)",
     "marcas.json: entradas por sesiones tipo carrera (ids rellenados)",
-    "Marcas: secciÛn Mejores marcas por carrera (N∫ participantes, Puesto general, CategorÌa, Puesto categorÌa); marcas.json",
-    "Historial: filtro por tipo de sesiÛn (Todos, Entrenamiento, Series, Carrera)",
-    "Logo en cabecera encima del nombre, tamaÒo reducido",
+    "Marcas: secci√≥n Mejores marcas por carrera (N¬∫ participantes, Puesto general, Categor√≠a, Puesto categor√≠a); marcas.json",
+    "Historial: filtro por tipo de sesi√≥n (Todos, Entrenamiento, Series, Carrera)",
+    "Logo en cabecera encima del nombre, tama√±o reducido",
     "Logo en cabecera encima del nombre RunMetrics",
-    "Marca RunMetrics, subtÌtulo Datos evoluciÛn y control; iconos PWA actualizados",
-    "Distancia total: con 1 mes, eje horizontal = ˙ltimas 4 semanas con km por semana",
-    "EstadÌsticas: gr·fico de barras Distancia total (km por dÌa de la semana o por mes seg˙n perÌodo)",
-    "Campo LocalizaciÛn en sesiones (independiente de Notas); migraciÛn desde notes",
+    "Marca RunMetrics, subt√≠tulo Datos evoluci√≥n y control; iconos PWA actualizados",
+    "Distancia total: con 1 mes, eje horizontal = √∫ltimas 4 semanas con km por semana",
+    "Estad√≠sticas: gr√°fico de barras Distancia total (km por d√≠a de la semana o por mes seg√∫n per√≠odo)",
+    "Campo Localizaci√≥n en sesiones (independiente de Notas); migraci√≥n desde notes",
     "Tipos de entrenamiento: Entrenamiento, Series, Carrera (rodaje?entrenamiento, ritmo carrera?carrera)",
     "Resetear: carga datos del repositorio como base",
-    "Forzar actualizaciÛn: recarga con ?nocache y app.js?v= para evitar que en PC vuelva a versiÛn anterior",
-    "MÛvil: Historial con Detallada/Compacta/Limpiar en una lÌnea bajo el tÌtulo; vista compacta con Editar/Eliminar solo icono",
-    "Nombre PWA RunCode, subtÌtulo PWA Trainer",
-    "Historial: vista Detallada y Compacta (fecha, lugar, km en una lÌnea)",
-    "Horas/minutos/segundos en blanco por defecto en Nueva sesiÛn (vacÌo = 0)",
-    "ActualizaciÛn: aviso con botÛn en lugar de recarga autom·tica (evita parpadeo versiÛn)",
-    "Todos los botones con redondeo pill como Nueva sesiÛn",
-    "NavegaciÛn por secciones: EstadÌsticas, Historial, Equipo y Nueva sesiÛn se muestran/ocultan al pulsar",
-    "BotÛn Nueva sesiÛn: estilo pill verde, moderno y destacado",
+    "Forzar actualizaci√≥n: recarga con ?nocache y app.js?v= para evitar que en PC vuelva a versi√≥n anterior",
+    "M√≥vil: Historial con Detallada/Compacta/Limpiar en una l√≠nea bajo el t√≠tulo; vista compacta con Editar/Eliminar solo icono",
+    "Nombre PWA RunCode, subt√≠tulo PWA Trainer",
+    "Historial: vista Detallada y Compacta (fecha, lugar, km en una l√≠nea)",
+    "Horas/minutos/segundos en blanco por defecto en Nueva sesi√≥n (vac√≠o = 0)",
+    "Actualizaci√≥n: aviso con bot√≥n en lugar de recarga autom√°tica (evita parpadeo versi√≥n)",
+    "Todos los botones con redondeo pill como Nueva sesi√≥n",
+    "Navegaci√≥n por secciones: Estad√≠sticas, Historial, Equipo y Nueva sesi√≥n se muestran/ocultan al pulsar",
+    "Bot√≥n Nueva sesi√≥n: estilo pill verde, moderno y destacado",
     "Combos Tipo y Equipo en formulario sin cortar en PC",
-    "Colores desnivel en gr·fico m·s visibles",
-    "SW: shell (index, app.js) siempre desde red para que la versiÛn no revierta",
-    "Equipo visible en fichas de sesiÛn (bloque Equipo en detalles)",
+    "Colores desnivel en gr√°fico m√°s visibles",
+    "SW: shell (index, app.js) siempre desde red para que la versi√≥n no revierta",
+    "Equipo visible en fichas de sesi√≥n (bloque Equipo en detalles)",
     "Merge desde repo actualiza equipo en sesiones existentes",
-    "BotÛn Resetear en Opciones: traer ˙ltimo JSON del repositorio",
-    "version.json sin cachÈ: versiÛn estable en PC",
-    "VersiÛn inicial con registro de sesiones",
-    "ImportaciÛn desde Garmin Connect (TCX, GPX, CSV)",
-    "SincronizaciÛn entre dispositivos con JSON",
-    "Mejora: carga autom·tica de datos del proyecto",
-    "ActualizaciÛn autom·tica: la app se actualiza autom·ticamente sin notificaciones",
-    "Men˙ de tres puntos con opciones de importar/exportar",
-    "Mejoras de diseÒo responsive: campos en la misma fila en mÛvil",
-    "Correcciones: men˙ funcional en PC, alineaciÛn de campos en mÛvil, estadÌsticas sin desbordamiento",
-    "Correcciones adicionales: men˙ mejorado, altura uniforme de campos fecha/distancia",
+    "Bot√≥n Resetear en Opciones: traer √∫ltimo JSON del repositorio",
+    "version.json sin cach√©: versi√≥n estable en PC",
+    "Versi√≥n inicial con registro de sesiones",
+    "Importaci√≥n desde Garmin Connect (TCX, GPX, CSV)",
+    "Sincronizaci√≥n entre dispositivos con JSON",
+    "Mejora: carga autom√°tica de datos del proyecto",
+    "Actualizaci√≥n autom√°tica: la app se actualiza autom√°ticamente sin notificaciones",
+    "Men√∫ de tres puntos con opciones de importar/exportar",
+    "Mejoras de dise√±o responsive: campos en la misma fila en m√≥vil",
+    "Correcciones: men√∫ funcional en PC, alineaci√≥n de campos en m√≥vil, estad√≠sticas sin desbordamiento",
+    "Correcciones adicionales: men√∫ mejorado, altura uniforme de campos fecha/distancia",
     "Mejora UX: etiquetas h/m/s dentro de los inputs de tiempo, posicionadas a la derecha",
-    "Nueva funcionalidad: mostrar lugar destacado en historial de sesiones (primera palabra de descripciÛn)",
-    "Nueva funcionalidad: botÛn Editar para modificar sesiones existentes",
-    "Mejora UX: botÛn Nueva sesiÛn en header, formulario colapsable",
-    "Cambio: campo Notas renombrado a DescripciÛn con placeholder mejorado",
-    "Mejora UX: botÛn Cancelar en formulario para cerrar sin guardar",
-    "Mejora navegaciÛn: botones EstadÌsticas e Historial en header para navegaciÛn r·pida",
-    "Mejora diseÒo: botÛn Opciones con estilo consistente, layout mejorado del header",
-    "Nueva funcionalidad: filtros de perÌodo en estadÌsticas (Todo, 1 semana, 1 mes, 1 aÒo)",
-    "Nueva funcionalidad: 5 gr·ficas interactivas en estadÌsticas (distancia, frecuencia, tipos, ritmo, desnivel)",
+    "Nueva funcionalidad: mostrar lugar destacado en historial de sesiones (primera palabra de descripci√≥n)",
+    "Nueva funcionalidad: bot√≥n Editar para modificar sesiones existentes",
+    "Mejora UX: bot√≥n Nueva sesi√≥n en header, formulario colapsable",
+    "Cambio: campo Notas renombrado a Descripci√≥n con placeholder mejorado",
+    "Mejora UX: bot√≥n Cancelar en formulario para cerrar sin guardar",
+    "Mejora navegaci√≥n: botones Estad√≠sticas e Historial en header para navegaci√≥n r√°pida",
+    "Mejora dise√±o: bot√≥n Opciones con estilo consistente, layout mejorado del header",
+    "Nueva funcionalidad: filtros de per√≠odo en estad√≠sticas (Todo, 1 semana, 1 mes, 1 a√±o)",
+    "Nueva funcionalidad: 5 gr√°ficas interactivas en estad√≠sticas (distancia, frecuencia, tipos, ritmo, desnivel)",
     "Mejora: botones del header en grid 2x2",
-    "SecciÛn Equipos con tarjetas (marca, modelo, color, km, actividades, estado)",
-    "Campo Equipo en formulario y gestiÛn (aÒadir, estado Activo/Retirado/Activo por defecto)",
-    "KilÛmetros y Actividades por equipo calculados desde sesiones",
-    "Campo Equipo en historial (misma lÌnea que descripciÛn)",
-    "Datos: equipos por antig¸edad (105 Asics negras, 112 azules, resto Hokka)"
+    "Secci√≥n Equipos con tarjetas (marca, modelo, color, km, actividades, estado)",
+    "Campo Equipo en formulario y gesti√≥n (a√±adir, estado Activo/Retirado/Activo por defecto)",
+    "Kil√≥metros y Actividades por equipo calculados desde sesiones",
+    "Campo Equipo en historial (misma l√≠nea que descripci√≥n)",
+    "Datos: equipos por antig√ºedad (105 Asics negras, 112 azules, resto Hokka)"
   ]
 }
-
-
-
-

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#4A90E2">
     <title>RunMetrics</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="styles.css?v=1.3.63">
+    <link rel="stylesheet" href="styles.css?v=1.3.64">
     <style>
         .header-actions .btn-header {
             display: inline-flex;
@@ -255,7 +255,7 @@
             </div>
             <p class="subtitle">Datos, evolución y control</p>
             <div class="version-info">
-                <span id="currentVersion">v1.3.63</span>
+                <span id="currentVersion">v1.3.64</span>
             </div>
             <div class="header-actions">
                 <div class="header-row-2">
@@ -300,6 +300,9 @@
                         </button>
                         <button type="button" id="configTokenBtn" class="menu-item">
                             <span>🔑</span> Token Github
+                        </button>
+                        <button type="button" id="versionsBtn" class="menu-item">
+                            <span><svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span> Versiones
                         </button>
                         <button type="button" id="forceUpdateBtn" class="menu-item">
                             <span>⬆️</span> Forzar actualización
@@ -1055,6 +1058,12 @@
                 </div>
             </section>
 
+            <section id="versionsSection" class="card main-section" style="display: none;">
+                <h2>Versiones</h2>
+                <p id="versionsIntro" class="versions-intro"></p>
+                <div id="versionsList"></div>
+            </section>
+
             <!-- Lista de sesiones -->
             <section id="historySection" class="card main-section" style="display: none;">
                 <div class="section-header history-section-header">
@@ -1105,7 +1114,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.3.63"></script>
+    <script src="app.js?v=1.3.64"></script>
 </body>
 </html>
 

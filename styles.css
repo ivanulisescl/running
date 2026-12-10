@@ -430,6 +430,47 @@ header h1 {
     background: var(--background);
 }
 
+.versions-intro {
+    margin: 0 0 8px;
+    color: var(--text-secondary);
+}
+
+.version-card {
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.version-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.version-code {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.version-card.is-current .version-code {
+    color: var(--primary-color);
+}
+
+.version-date {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.version-changes {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.version-changes li {
+    margin: 2px 0;
+}
+
 .records-table-wrapper {
     width: 100%;
     overflow-x: auto;

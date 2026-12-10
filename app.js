@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.63'; // Versión actual de la app
+let currentAppVersion = '1.3.64'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupHistoryViewToggle();
     setupHistoryTypeFilter();
     setupMenu();
+    setupVersionsSection();
     setupSync();
     setupGarminImport();
     setupPlanningSection();
@@ -3272,6 +3273,69 @@ function setupMenu() {
             }
         }
     });
+}
+
+function formatVersionDate(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!match) return '';
+    return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
+function setupVersionsSection() {
+    const btn = document.getElementById('versionsBtn');
+    const section = document.getElementById('versionsSection');
+    const menu = document.getElementById('menuDropdown');
+    if (!btn || !section) return;
+    btn.addEventListener('click', () => {
+        if (menu) menu.style.display = 'none';
+        const opening = section.style.display === 'none';
+        toggleSection('versionsSection');
+        setActiveNavButton(null);
+        if (opening) renderVersions();
+    });
+}
+
+function renderVersions() {
+    const intro = document.getElementById('versionsIntro');
+    const list = document.getElementById('versionsList');
+    if (!list) return;
+    if (intro) intro.textContent = `Versión instalada: v${currentAppVersion}`;
+    list.innerHTML = '<p class="versions-intro">Cargando…</p>';
+    fetch('./version.json?' + Date.now(), { cache: 'no-store' })
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+            const releases = Array.isArray(data && data.releases) ? data.releases : [];
+            if (!releases.length) {
+                const notes = Array.isArray(data && data.changelog) ? data.changelog : [];
+                if (!notes.length) {
+                    list.innerHTML = '<p class="versions-intro">No hay historial de versiones.</p>';
+                    return;
+                }
+                list.innerHTML = `<ul class="version-changes">${notes.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul>`;
+                return;
+            }
+            list.innerHTML = releases.map(release => {
+                const version = String(release.version || '');
+                const current = version === currentAppVersion;
+                const date = formatVersionDate(release.date);
+                const changes = Array.isArray(release.changes) ? release.changes : [];
+                const title = version === 'anteriores' ? 'Versiones anteriores' : `v${escapeHtml(version)}`;
+                return `
+                    <article class="version-card${current ? ' is-current' : ''}">
+                        <div class="version-head">
+                            <span class="version-code">${title}</span>
+                            ${date ? `<span class="version-date">${date}</span>` : ''}
+                        </div>
+                        <ul class="version-changes">
+                            ${changes.map(change => `<li>${escapeHtml(change)}</li>`).join('')}
+                        </ul>
+                    </article>
+                `;
+            }).join('');
+        })
+        .catch(() => {
+            list.innerHTML = '<p class="versions-intro">No se ha podido cargar el historial de versiones.</p>';
+        });
 }
 
 // Construir payload runmetrics.json (usado por Exportar y Subir al repo)
