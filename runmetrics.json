@@ -1,7 +1,7 @@
 {
   "app": "RunMetrics",
-  "version": "1.3.56",
-  "exportedAt": "2026-12-08T12:08:08.866Z",
+  "version": "1.3.64",
+  "exportedAt": "2026-12-10T18:40:10.702Z",
   "sessions": [
     {
       "date": "2026-02-04",
@@ -5448,6 +5448,20 @@
       "elevationLoss": 66,
       "equipo": "Brooks Glycerine 23 Azules",
       "createdAt": "2026-12-08T12:07:47.307Z"
+    },
+    {
+      "id": 1796927995878,
+      "date": "2026-12-10",
+      "distance": 3.59,
+      "time": "00:22:34",
+      "timeInMinutes": 22.566666666666666,
+      "type": "series",
+      "localizacion": "Gijón",
+      "notes": "4x20 s",
+      "elevationGain": 15,
+      "elevationLoss": 15,
+      "equipo": "Brooks Glycerine 23 Azules",
+      "createdAt": "2026-12-10T18:39:55.878Z"
     }
   ],
   "carreras": [
@@ -6606,7 +6620,8 @@
           "W3D1": 1796152955808,
           "W3D2": 1796325219369,
           "W3D3": 1796482456181,
-          "W4D1": 1796731667307
+          "W4D1": 1796731667307,
+          "W4D2": 1796927995878
         }
       }
     ],
@@ -6651,7 +6666,7 @@
       "estado": "Activo por defecto",
       "desde": "2026-04-06",
       "limiteKm": 800,
-      "numActividades": 64
+      "numActividades": 65
     },
     {
       "name": "Brooks Ghost Trail",
