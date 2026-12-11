@@ -1448,6 +1448,18 @@ header h1 {
     color: var(--primary-color);
 }
 
+.planning-week-no,
+.planning-week-date {
+    display: block;
+}
+
+.planning-week-date {
+    margin-top: 2px;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
 .planning-km-table thead th {
     background: var(--background);
     font-weight: 700;
@@ -1496,7 +1508,8 @@ header h1 {
 .planning-real-weekno {
     font-weight: 800;
     color: var(--text-primary);
-    width: 58px;
+    min-width: 72px;
+    text-align: center;
 }
 
 .planning-real-weeklabel {

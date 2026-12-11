@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.65'; // Versión actual de la app
+let currentAppVersion = '1.3.66'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -208,6 +208,13 @@ function proposePlanningSlot(plan, dateIso) {
 
 function formatPlanningWeekLabel(weekIndex) {
     return `Semana ${weekIndex}`;
+}
+
+function formatPlanningWeekStart(date) {
+    const dd = String(date.getDate()).padStart(2, '0');
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const yy = String(date.getFullYear()).slice(-2);
+    return `${dd}/${mm}/${yy}`;
 }
 
 function refreshSessionFormPlanningUI(opts = {}) {
@@ -5657,7 +5664,8 @@ function renderPlanning() {
             const elev = isWorkoutPlan(plan) ? Math.round(Number(cell.plannedElevation) || 0) : 0;
             return `<td>${typeLabel}<div class="planning-table-km">${km.toFixed(1)} <span class="planning-table-km-unit">km</span></div>${isWorkoutPlan(plan) ? `<div class="planning-table-elev">+${elev} m</div>` : ''}</td>`;
         }).join('');
-        return `<tr><td>${idx + 1}</td>${cells}</tr>`;
+        const weekStartLabel = formatPlanningWeekStart(weeks[idx].weekStart);
+        return `<tr><td class="planning-week-label"><span class="planning-week-no">${idx + 1}</span><span class="planning-week-date">${escapeHtml(weekStartLabel)}</span></td>${cells}</tr>`;
     }).join('');
     const tableHtml = `
         <div id="planningBlockTabla" class="planning-block planning-block-tabla" style="display: none;">
@@ -5739,7 +5747,7 @@ function renderPlanning() {
         const weekElevPerKm = weekKm > 0 && weekUpRounded > 0 ? Math.round(weekUpRounded / weekKm) : 0;
         return `
             <tr>
-                <td class="planning-real-weekno">${w.weekIndex}</td>
+                <td class="planning-real-weekno planning-week-label"><span class="planning-week-no">${w.weekIndex}</span><span class="planning-week-date">${escapeHtml(formatPlanningWeekStart(w.weekStart))}</span></td>
                 <td class="planning-real-weeklabel"><span>${escapeHtml(rangeLabelTop)}</span><span>${escapeHtml(rangeLabelBottom)}</span></td>
                 ${dayCells}
                 <td>

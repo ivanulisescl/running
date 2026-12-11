@@ -1,7 +1,14 @@
 {
-  "version": "1.3.65",
+  "version": "1.3.66",
   "buildDate": "2026-12-11",
   "releases": [
+    {
+      "version": "1.3.66",
+      "date": "2026-12-11",
+      "changes": [
+        "Planificación: Tabla y Tabla real muestran la fecha del primer día de cada semana"
+      ]
+    },
     {
       "version": "1.3.65",
       "date": "2026-12-11",
@@ -1027,6 +1034,7 @@
     }
   ],
   "changelog": [
+    "Planificación: Tabla y Tabla real muestran la fecha del primer día de cada semana",
     "Planificación: las carreras nuevas distinguen rodaje suave, series y tirada larga, y cada semana tiene su número de entrenamientos",
     "Opciones: menú Versiones con los cambios de cada publicación",
     "Equipos: sin líneas de año, barra fina y nombre junto a la línea de vida",
