@@ -1,7 +1,7 @@
 {
   "app": "RunMetrics",
-  "version": "1.3.64",
-  "exportedAt": "2026-12-10T18:40:10.702Z",
+  "version": "1.3.65",
+  "exportedAt": "2026-12-11T11:15:10.844Z",
   "sessions": [
     {
       "date": "2026-02-04",
@@ -6623,9 +6623,153 @@
           "W4D1": 1796731667307,
           "W4D2": 1796927995878
         }
+      },
+      {
+        "id": 1796987702768,
+        "raceName": "XII Trail Gijón 2027",
+        "weeks": 8,
+        "daysPerWeek": 3,
+        "startDate": "2026-12-28",
+        "raceDate": "2027-02-19",
+        "raceDistanceKm": 11.5,
+        "schedule": [
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 6,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "6 × 1 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 8,
+              "plannedElevation": 200
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 7,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "5 × 3 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 9,
+              "plannedElevation": 300
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 7,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "5 × 4 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 10,
+              "plannedElevation": 350
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 6,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "6 × 90 s en cuesta fuerte"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 8,
+              "plannedElevation": 250
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 8,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "4 × 5 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 11,
+              "plannedElevation": 450
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 8,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "5 × 4 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 12,
+              "plannedElevation": 550
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 7,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "4 × 2 min en cuesta"
+            },
+            {
+              "type": "tirada-larga",
+              "plannedKm": 8,
+              "plannedElevation": 200
+            }
+          ],
+          [
+            {
+              "type": "rodaje-suave",
+              "plannedKm": 5,
+              "plannedElevation": 0
+            },
+            {
+              "type": "series",
+              "plannedKm": 0,
+              "note": "25 min suaves + 4 × 20 s"
+            }
+          ]
+        ],
+        "assignments": {},
+        "dayFormat": "workout"
       }
     ],
-    "selectedPlanId": 1793870499101
+    "selectedPlanId": 1796987702768
   },
   "equipment": [
     {
