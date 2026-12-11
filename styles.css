@@ -931,6 +931,53 @@ header h1 {
     flex-wrap: wrap;
 }
 
+.planning-sessions-per-week {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 4px 0 12px;
+}
+
+.planning-sessions-per-week.is-visible {
+    display: flex;
+}
+
+.planning-week-count {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.72em;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.planning-week-count input {
+    width: 64px;
+    min-height: 34px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.planning-sessions-per-week label {
+    margin: 0;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.planning-sessions-per-week input {
+    width: 88px;
+    min-height: 40px;
+    text-align: center;
+    flex: 0 0 auto;
+}
+
 .planning-template-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1195,7 +1242,7 @@ header h1 {
 .planning-schedule-weekcell {
     font-weight: 900;
     color: var(--text-primary);
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .planning-schedule-cell {
@@ -1215,6 +1262,60 @@ header h1 {
     font-size: 0.9em;
     font-weight: 600;
     min-height: 40px;
+}
+
+.planning-cell-metrics {
+    display: grid;
+    gap: 8px;
+}
+
+.planning-cell-field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px;
+}
+
+.planning-cell-unit {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--text-secondary);
+    min-width: 1.6em;
+}
+
+.planning-schedule-cell.is-series .planning-cell-metrics {
+    display: none;
+}
+
+.planning-schedule-cell:not(.is-series) .planning-cell-note {
+    display: none;
+}
+
+.planning-table-type {
+    margin-bottom: 2px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.planning-table-km-unit {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.planning-table-note {
+    margin-top: 2px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.planning-table-elev {
+    margin-top: 2px;
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    font-weight: 600;
 }
 
 .planning-view {
@@ -1355,28 +1456,6 @@ header h1 {
 
 .planning-km-table tbody tr:hover {
     background: rgba(255, 255, 255, 0.03);
-}
-
-.planning-km-table .planning-table-total {
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-.planning-km-table .planning-table-grand-total td {
-    border-top: 2px solid var(--primary-color);
-    padding-top: 12px;
-    padding-bottom: 12px;
-    font-weight: 700;
-    background: rgba(74, 144, 226, 0.12);
-}
-
-.planning-km-table .planning-table-grand-total td:first-child {
-    color: var(--text-primary);
-}
-
-.planning-km-table .planning-table-grand-total-value {
-    font-size: 1.15em;
-    color: var(--primary-color);
 }
 
 .planning-real-table-wrap {

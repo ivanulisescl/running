@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#4A90E2">
     <title>RunMetrics</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="styles.css?v=1.3.64">
+    <link rel="stylesheet" href="styles.css?v=1.3.65">
     <style>
         .header-actions .btn-header {
             display: inline-flex;
@@ -255,7 +255,7 @@
             </div>
             <p class="subtitle">Datos, evolución y control</p>
             <div class="version-info">
-                <span id="currentVersion">v1.3.64</span>
+                <span id="currentVersion">v1.3.65</span>
             </div>
             <div class="header-actions">
                 <div class="header-row-2">
@@ -635,21 +635,19 @@
                             <input type="text" id="planningRaceName" required placeholder="Ej: Media Maratón de Gijón">
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="planningWeeks">Semanas de entrenamiento</label>
-                                <input type="number" id="planningWeeks" min="1" max="52" required placeholder="Ej: 12">
-                            </div>
-                            <div class="form-group">
-                                <label for="planningDaysPerWeek">Días por semana</label>
-                                <input type="number" id="planningDaysPerWeek" min="1" max="7" required placeholder="Ej: 4">
-                            </div>
+                        <div class="form-group">
+                            <label for="planningWeeks">Semanas de entrenamiento</label>
+                            <input type="number" id="planningWeeks" min="1" max="52" required placeholder="Ej: 12">
                         </div>
 
                         <div class="planning-template">
                             <div class="planning-template-header">
                                 <h4>Plan por semanas (editable)</h4>
                                 <button type="button" id="planningGenerateBtn" class="btn btn-secondary btn-small">Generar plan base</button>
+                            </div>
+                            <div class="planning-sessions-per-week" id="planningDaysPerWeekField">
+                                <label for="planningDaysPerWeek">Días por semana</label>
+                                <input type="number" id="planningDaysPerWeek" min="1" max="7" required value="3">
                             </div>
                             <div id="planningScheduleGrid" class="planning-schedule-grid"></div>
                         </div>
@@ -1114,7 +1112,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.3.64"></script>
+    <script src="app.js?v=1.3.65"></script>
 </body>
 </html>
 

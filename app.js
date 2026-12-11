@@ -1,6 +1,6 @@
 // Estado de la aplicación
 let sessions = [];
-let currentAppVersion = '1.3.64'; // Versión actual de la app
+let currentAppVersion = '1.3.65'; // Versión actual de la app
 let editingSessionId = null; // ID de la sesión que se está editando (null si no hay ninguna)
 let currentStatsPeriod = 'year'; // Período actual para las estadísticas: 'all', 'week', 'month', 'year'
 let historyViewMode = 'compact'; // 'detailed' | 'compact' para el historial de sesiones
@@ -25,6 +25,7 @@ const PLANNING_PLANS_STORAGE_KEY = 'runningPlanningPlans';
 const PLANNING_SELECTED_PLAN_STORAGE_KEY = 'runningPlanningSelectedPlanId';
 const WEIGHT_STORAGE_KEY = 'runningWeight';
 let planningEditingPlanId = null;
+let planningFormDayFormat = 'legacy';
 let weightEntries = []; // { date, kg } // ID del plan en edición (null = nuevo)
 let pesoViewMode = 'table'; // 'table' | 'chart'
 let totalDistanceSelectedYear = new Date().getFullYear(); // Año seleccionado para Distancia total (por mes)
@@ -184,7 +185,10 @@ function isPlanningSlotFree(plan, week, day) {
 /** Primer día libre de una semana del plan (1..daysPerWeek), o null si todos están ocupados. */
 function firstFreePlanningDayInWeek(plan, weekIndex) {
     if (!plan || !weekIndex) return null;
-    for (let d = 1; d <= plan.daysPerWeek; d++) {
+    const days = isWorkoutPlan(plan)
+        ? clampPlanningDays((plan.schedule?.[weekIndex - 1] || []).length || plan.daysPerWeek)
+        : plan.daysPerWeek;
+    for (let d = 1; d <= days; d++) {
         if (isPlanningSlotFree(plan, weekIndex, d)) return d;
     }
     return null;
@@ -269,7 +273,10 @@ function refreshSessionFormPlanningUI(opts = {}) {
 
     // Día: primer hueco libre de la semana (o el que el usuario ya eligió)
     let selectedDay = 1;
-    if (preserveSelection && !weekChanged && Number.isFinite(prevDay) && prevDay >= 1 && prevDay <= plan.daysPerWeek) {
+    const weekDays = isWorkoutPlan(plan)
+        ? clampPlanningDays((plan.schedule?.[selectedWeek - 1] || []).length || plan.daysPerWeek)
+        : plan.daysPerWeek;
+    if (preserveSelection && !weekChanged && Number.isFinite(prevDay) && prevDay >= 1 && prevDay <= weekDays) {
         selectedDay = prevDay;
     } else if (!weekChanged && proposal && proposal.week === selectedWeek && proposal.day) {
         selectedDay = proposal.day;
@@ -277,7 +284,7 @@ function refreshSessionFormPlanningUI(opts = {}) {
         selectedDay = firstFreePlanningDayInWeek(plan, selectedWeek) || 1;
     }
 
-    daySelect.innerHTML = Array.from({ length: plan.daysPerWeek }, (_, i) => {
+    daySelect.innerHTML = Array.from({ length: weekDays }, (_, i) => {
         const d = i + 1;
         const selected = d === selectedDay ? 'selected' : '';
         return `<option value="${d}" ${selected}>Día ${d}</option>`;
@@ -295,7 +302,10 @@ function assignSessionToPlanningFromForm(sessionId) {
     const plan = (planningPlans || []).find(p => p.id === planId);
     if (!plan || !Number.isFinite(sessionId) || sessionId <= 0) return false;
     if (!Number.isFinite(week) || week < 1 || week > plan.weeks) return false;
-    if (!Number.isFinite(day) || day < 1 || day > plan.daysPerWeek) return false;
+    const weekDays = isWorkoutPlan(plan)
+        ? clampPlanningDays((plan.schedule?.[week - 1] || []).length || plan.daysPerWeek)
+        : plan.daysPerWeek;
+    if (!Number.isFinite(day) || day < 1 || day > weekDays) return false;
 
     const key = planningKey(week, day);
     plan.assignments = plan.assignments || {};
@@ -4490,6 +4500,40 @@ function normalizePlanningSessionType(type) {
     return 'entrenamiento';
 }
 
+function normalizeWorkoutType(type) {
+    const t = String(type || '').toLowerCase().trim();
+    if (t === 'series' || t === 'serie') return 'series';
+    if (t === 'tirada-larga' || t === 'tirada larga' || t === 'tirada') return 'tirada-larga';
+    return 'rodaje-suave';
+}
+
+function planningTypeLabel(type) {
+    if (type === 'rodaje-suave') return 'Rodaje suave';
+    if (type === 'tirada-larga') return 'Tirada larga';
+    if (type === 'series') return 'Series';
+    if (type === 'entrenamiento') return 'Entrenamiento';
+    if (type === 'carrera') return 'Carrera';
+    return String(type || '');
+}
+
+function isWorkoutPlan(plan) {
+    return plan && plan.dayFormat === 'workout';
+}
+
+function clampPlanningDays(value, fallback = 3) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(1, Math.min(7, Math.round(n)));
+}
+
+function planningWeekDayCount(plan, schedule, weekIndex) {
+    if (isWorkoutPlan(plan)) {
+        const row = schedule?.[weekIndex];
+        if (Array.isArray(row) && row.length) return clampPlanningDays(row.length);
+    }
+    return clampPlanningDays(plan?.daysPerWeek, 3);
+}
+
 const PLANNING_RACE_KEY = 'RACE';
 function planningKey(weekIndex, dayIndex) {
     return `W${weekIndex}D${dayIndex}`;
@@ -4503,18 +4547,38 @@ function normalizePlanningCell(raw) {
     return { plannedKm, type };
 }
 
-function normalizePlanningSchedule(rawSchedule, weeks, daysPerWeek) {
+function normalizeWorkoutCell(raw) {
+    const source = raw && typeof raw === 'object' ? raw : {};
+    const type = normalizeWorkoutType(source.type);
+    if (type === 'series') {
+        const note = typeof source.note === 'string' ? source.note.trim() : '';
+        return { type, plannedKm: 0, note };
+    }
+    const plannedKm = source.plannedKm === null || source.plannedKm === undefined || source.plannedKm === ''
+        ? 0
+        : Number(source.plannedKm);
+    if (!Number.isFinite(plannedKm) || plannedKm < 0) return null;
+    let plannedElevation = source.plannedElevation === null || source.plannedElevation === undefined || source.plannedElevation === ''
+        ? 0
+        : Number(source.plannedElevation);
+    if (!Number.isFinite(plannedElevation) || plannedElevation < 0) plannedElevation = 0;
+    return { type, plannedKm, plannedElevation };
+}
+
+function normalizePlanningSchedule(rawSchedule, weeks, daysPerWeek, dayFormat) {
     if (!Array.isArray(rawSchedule)) return null;
     if (!Number.isFinite(weeks) || weeks < 1 || weeks > 52) return null;
     if (!Number.isFinite(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 7) return null;
+    const workout = dayFormat === 'workout';
 
     const schedule = [];
     for (let w = 0; w < weeks; w++) {
         const row = rawSchedule[w];
         if (!Array.isArray(row)) return null;
+        const dayCount = workout ? clampPlanningDays(row.length || daysPerWeek || 3) : daysPerWeek;
         const outRow = [];
-        for (let d = 0; d < daysPerWeek; d++) {
-            const cell = normalizePlanningCell(row[d] || {});
+        for (let d = 0; d < dayCount; d++) {
+            const cell = workout ? normalizeWorkoutCell(row[d] || {}) : normalizePlanningCell(row[d] || {});
             if (!cell) return null;
             outRow.push(cell);
         }
@@ -4534,6 +4598,7 @@ function normalizePlanningPlan(raw) {
     const raceDistanceKm = (raw.raceDistanceKm === null || raw.raceDistanceKm === undefined || raw.raceDistanceKm === '')
         ? null
         : Number(raw.raceDistanceKm);
+    const dayFormat = raw.dayFormat === 'workout' ? 'workout' : null;
     if (!Number.isFinite(id) || id <= 0) return null;
     if (!raceName) return null;
     if (!Number.isFinite(weeks) || weeks < 1 || weeks > 52) return null;
@@ -4545,8 +4610,9 @@ function normalizePlanningPlan(raw) {
     // schedule (nuevo formato). Migrar desde dayTemplates o desde legacy.
     let schedule = null;
     if (Array.isArray(raw.schedule)) {
-        schedule = normalizePlanningSchedule(raw.schedule, weeks, daysPerWeek);
+        schedule = normalizePlanningSchedule(raw.schedule, weeks, daysPerWeek, dayFormat);
     }
+    if (!schedule && dayFormat === 'workout') return null;
     if (!schedule && Array.isArray(raw.dayTemplates)) {
         // Migración de formato anterior "template": repetir en todas las semanas
         const templates = raw.dayTemplates
@@ -4575,17 +4641,22 @@ function normalizePlanningPlan(raw) {
         if (Number.isFinite(v) && v > 0) assignments[k] = v;
     });
 
-    return {
+    const storedDays = dayFormat === 'workout' && Array.isArray(schedule) && schedule.length
+        ? Math.max(...schedule.map(row => row.length))
+        : daysPerWeek;
+    const plan = {
         id,
         raceName,
         weeks,
-        daysPerWeek,
+        daysPerWeek: storedDays,
         startDate,
         raceDate,
         raceDistanceKm: raceDistanceKm === null ? null : Number(raceDistanceKm.toFixed(1)),
         schedule,
         assignments
     };
+    if (dayFormat) plan.dayFormat = 'workout';
+    return plan;
 }
 
 function hardcodedHalfMarathon12w3dSchedule() {
@@ -4612,20 +4683,32 @@ function hardcodedHalfMarathon14w3dSchedule() {
     ]));
 }
 
-function generateBaseSchedule(weeks, daysPerWeek, raceDistanceKm) {
+function generateBaseSchedule(weeks, daysPerWeek, raceDistanceKm, dayFormat) {
     const W = Math.max(1, Math.min(52, Number(weeks) || 1));
     const D = Math.max(1, Math.min(7, Number(daysPerWeek) || 1));
     const dist = (raceDistanceKm === null || raceDistanceKm === undefined || raceDistanceKm === '')
         ? null
         : Number(raceDistanceKm);
+    const asWorkoutSchedule = (rows) => rows.map(row => row.map((cell, index) => {
+        const isLong = index === row.length - 1;
+        const isSeries = !isLong && cell.type === 'series';
+        if (isSeries) return { type: 'series', plannedKm: 0, note: '' };
+        return {
+            type: isLong ? 'tirada-larga' : 'rodaje-suave',
+            plannedKm: Number(cell.plannedKm) || 0,
+            plannedElevation: 0
+        };
+    }));
 
     // Plan 12 semanas × 3 días (tabla de referencia del usuario)
     if (W === 12 && D === 3 && (dist === null || Math.abs(dist - 21.1) < 0.3)) {
-        return hardcodedHalfMarathon12w3dSchedule();
+        const base = hardcodedHalfMarathon12w3dSchedule();
+        return dayFormat === 'workout' ? asWorkoutSchedule(base) : base;
     }
     // Plan 14 semanas × 3 días
     if (W === 14 && D === 3 && (dist === null || Math.abs(dist - 21.1) < 0.3)) {
-        return hardcodedHalfMarathon14w3dSchedule();
+        const base = hardcodedHalfMarathon14w3dSchedule();
+        return dayFormat === 'workout' ? asWorkoutSchedule(base) : base;
     }
 
     // Genérico: progresión suave, último día más largo. Mínimos razonables para no proponer 3–4 km.
@@ -4653,7 +4736,7 @@ function generateBaseSchedule(weeks, daysPerWeek, raceDistanceKm) {
         schedule[W - 1][D - 1].plannedKm = Number(dist.toFixed(1));
         schedule[W - 1][D - 1].type = 'carrera';
     }
-    return schedule;
+    return dayFormat === 'workout' ? asWorkoutSchedule(schedule) : schedule;
 }
 
 function loadPlanningPlans() {
@@ -4719,18 +4802,59 @@ function setupPlanningSection() {
         raceInput.value = d.toISOString().split('T')[0];
     }
 
+    const daysField = document.getElementById('planningDaysPerWeekField');
+    const setDaysFieldVisible = (visible) => {
+        if (daysField) daysField.classList.toggle('is-visible', !!visible);
+    };
+
+    const readWeekCounts = (W) => {
+        const inputs = Array.from(scheduleGrid.querySelectorAll('.planning-week-days'));
+        return Array.from({ length: W }, (_, index) => {
+            const input = inputs.find(el => Number(el.getAttribute('data-week')) === index + 1);
+            return clampPlanningDays(input ? input.value : 3, 3);
+        });
+    };
+
     const readScheduleFromGrid = () => {
         const W = Math.max(1, Math.min(52, Number(weeksInput?.value) || 1));
-        const D = Math.max(1, Math.min(7, Number(daysPerWeekInput?.value) || 1));
-        const schedule = Array.from({ length: W }, () => Array.from({ length: D }, () => ({ plannedKm: 0, type: 'entrenamiento' })));
+        const workout = planningFormDayFormat === 'workout';
+        const D = workout
+            ? 3
+            : Math.max(1, Math.min(7, Number(daysPerWeekInput?.value) || 1));
+        const counts = workout ? readWeekCounts(W) : Array.from({ length: W }, () => D);
+        const emptyCell = workout
+            ? { type: 'rodaje-suave', plannedKm: 0, plannedElevation: 0 }
+            : { plannedKm: 0, type: 'entrenamiento' };
+        const schedule = counts.map(count => Array.from({ length: count }, () => ({ ...emptyCell })));
         const cells = Array.from(scheduleGrid.querySelectorAll('.planning-schedule-cell'));
         cells.forEach(cell => {
             const w = Number(cell.getAttribute('data-week'));
             const d = Number(cell.getAttribute('data-day'));
+            if (!Number.isFinite(w) || !Number.isFinite(d)) return;
+            if (w < 1 || w > W || d < 1 || d > counts[w - 1]) return;
+            if (workout) {
+                const type = normalizeWorkoutType(cell.querySelector('select')?.value);
+                if (type === 'series') {
+                    schedule[w - 1][d - 1] = {
+                        type,
+                        plannedKm: 0,
+                        note: (cell.querySelector('.planning-cell-note')?.value || '').trim()
+                    };
+                    return;
+                }
+                const kmRaw = cell.querySelector('.planning-cell-km')?.value;
+                const elevRaw = cell.querySelector('.planning-cell-elev')?.value;
+                const plannedKm = (kmRaw === '' || kmRaw === null || kmRaw === undefined) ? 0 : Number(kmRaw);
+                const plannedElevation = (elevRaw === '' || elevRaw === null || elevRaw === undefined) ? 0 : Number(elevRaw);
+                schedule[w - 1][d - 1] = {
+                    type,
+                    plannedKm: Number.isFinite(plannedKm) ? plannedKm : 0,
+                    plannedElevation: Number.isFinite(plannedElevation) && plannedElevation >= 0 ? plannedElevation : 0
+                };
+                return;
+            }
             const kmRaw = cell.querySelector('input')?.value;
             const typeRaw = cell.querySelector('select')?.value;
-            if (!Number.isFinite(w) || !Number.isFinite(d)) return;
-            if (w < 1 || w > W || d < 1 || d > D) return;
             const plannedKm = (kmRaw === '' || kmRaw === null || kmRaw === undefined) ? 0 : Number(kmRaw);
             schedule[w - 1][d - 1] = {
                 plannedKm: Number.isFinite(plannedKm) ? plannedKm : 0,
@@ -4742,19 +4866,70 @@ function setupPlanningSection() {
 
     const renderScheduleGrid = (W, D, schedule) => {
         const weeks = Math.max(1, Math.min(52, Number(W) || 1));
-        const days = Math.max(1, Math.min(7, Number(D) || 1));
-        const safeSchedule = normalizePlanningSchedule(schedule, weeks, days) || generateBaseSchedule(weeks, days, distanceInput?.value || null);
+        const workout = planningFormDayFormat === 'workout';
+        let safeSchedule;
+        let days;
+        if (workout) {
+            const generated = generateBaseSchedule(weeks, 3, distanceInput?.value || null, 'workout');
+            if (Array.isArray(schedule) && schedule.length === weeks) {
+                safeSchedule = schedule.map((row, index) => {
+                    const source = Array.isArray(row) ? row : [];
+                    const count = source.length ? clampPlanningDays(source.length) : 3;
+                    const fallback = generated[index] || [];
+                    return Array.from({ length: count }, (_, day) => normalizeWorkoutCell(source[day] || fallback[day] || {}));
+                });
+            } else {
+                safeSchedule = generated;
+            }
+            days = Math.max(...safeSchedule.map(row => row.length));
+        } else {
+            days = Math.max(1, Math.min(7, Number(D) || 1));
+            safeSchedule = normalizePlanningSchedule(schedule, weeks, days, null)
+                || generateBaseSchedule(weeks, days, distanceInput?.value || null, null);
+        }
 
         const theadDays = Array.from({ length: days }, (_, i) => `<th>Día ${i + 1}</th>`).join('');
         const tbody = Array.from({ length: weeks }, (_, wi) => {
             const tds = Array.from({ length: days }, (_, di) => {
+                if (workout && di >= safeSchedule[wi].length) return '<td></td>';
                 const cell = safeSchedule[wi]?.[di] || { plannedKm: 0, type: 'entrenamiento' };
+                if (workout) {
+                    const type = normalizeWorkoutType(cell.type);
+                    const km = cell.plannedKm ?? 0;
+                    const elev = cell.plannedElevation ?? 0;
+                    const note = cell.note || '';
+                    return `
+                    <td>
+                        <div class="planning-schedule-cell${type === 'series' ? ' is-series' : ''}" data-week="${wi + 1}" data-day="${di + 1}">
+                            <select class="planning-cell-type">
+                                <option value="rodaje-suave" ${type === 'rodaje-suave' ? 'selected' : ''}>Rodaje suave</option>
+                                <option value="series" ${type === 'series' ? 'selected' : ''}>Series</option>
+                                <option value="tirada-larga" ${type === 'tirada-larga' ? 'selected' : ''}>Tirada larga</option>
+                            </select>
+                            <div class="planning-cell-metrics">
+                                <label class="planning-cell-field">
+                                    <input class="planning-cell-km" type="number" step="0.1" min="0" value="${escapeHtml(String(km))}" aria-label="Distancia en kilómetros">
+                                    <span class="planning-cell-unit">km</span>
+                                </label>
+                                <label class="planning-cell-field">
+                                    <input class="planning-cell-elev" type="number" step="50" min="0" value="${escapeHtml(String(elev))}" aria-label="Desnivel en metros">
+                                    <span class="planning-cell-unit">m</span>
+                                </label>
+                            </div>
+                            <input class="planning-cell-note" type="text" placeholder="Observación" value="${escapeHtml(note)}" aria-label="Observación de las series">
+                        </div>
+                    </td>
+                `;
+                }
                 const km = (cell.plannedKm ?? 0);
                 const type = normalizePlanningSessionType(cell.type);
                 return `
                     <td>
                         <div class="planning-schedule-cell" data-week="${wi + 1}" data-day="${di + 1}">
-                            <input type="number" step="0.1" min="0" value="${escapeHtml(String(km))}">
+                            <label class="planning-cell-field">
+                                <input type="number" step="0.1" min="0" value="${escapeHtml(String(km))}" aria-label="Distancia en kilómetros">
+                                <span class="planning-cell-unit">km</span>
+                            </label>
                             <select>
                                 <option value="entrenamiento" ${type === 'entrenamiento' ? 'selected' : ''}>Entrenamiento</option>
                                 <option value="series" ${type === 'series' ? 'selected' : ''}>Series</option>
@@ -4764,7 +4939,10 @@ function setupPlanningSection() {
                     </td>
                 `;
             }).join('');
-            return `<tr><td class="planning-schedule-weekcell">Semana ${wi + 1}</td>${tds}</tr>`;
+            const weekLabel = workout
+                ? `<div>Semana ${wi + 1}</div><label class="planning-week-count">Nº entrenamientos<input class="planning-week-days" type="number" min="1" max="7" value="${safeSchedule[wi].length}" data-week="${wi + 1}" aria-label="Número de entrenamientos de la semana ${wi + 1}"></label>`
+                : `Semana ${wi + 1}`;
+            return `<tr><td class="planning-schedule-weekcell">${weekLabel}</td>${tds}</tr>`;
         }).join('');
 
         scheduleGrid.innerHTML = `
@@ -4819,8 +4997,23 @@ function setupPlanningSection() {
         renderPlanning();
     });
 
+    if (!scheduleGrid.__workoutBound) {
+        scheduleGrid.__workoutBound = true;
+        scheduleGrid.addEventListener('change', (ev) => {
+            const sel = ev.target.closest?.('select.planning-cell-type');
+            if (!sel) return;
+            const cell = sel.closest('.planning-schedule-cell');
+            if (cell) cell.classList.toggle('is-series', sel.value === 'series');
+        });
+        scheduleGrid.addEventListener('input', (ev) => {
+            if (!ev.target.classList?.contains('planning-week-days')) return;
+            rerenderPreserving();
+        });
+    }
+
     const openFormForNew = () => {
         planningEditingPlanId = null;
+        planningFormDayFormat = 'workout';
         form.reset();
         formTitle.textContent = 'Nueva planificación';
         submitBtn.textContent = 'Crear planificación';
@@ -4831,8 +5024,8 @@ function setupPlanningSection() {
             raceInput.value = d.toISOString().split('T')[0];
         }
         if (weeksInput && !weeksInput.value) weeksInput.value = '12';
-        if (daysPerWeekInput && !daysPerWeekInput.value) daysPerWeekInput.value = '3';
-        renderScheduleGrid(currentDims().W, currentDims().D, null);
+        setDaysFieldVisible(false);
+        renderScheduleGrid(currentDims().W, 3, null);
         formCard.style.display = 'block';
         select.value = '';
         selectedPlanningPlanId = null;
@@ -4843,11 +5036,13 @@ function setupPlanningSection() {
     const openFormForEdit = (plan) => {
         if (!plan) return;
         planningEditingPlanId = plan.id;
+        planningFormDayFormat = isWorkoutPlan(plan) ? 'workout' : 'legacy';
         formTitle.textContent = 'Editar planificación';
         submitBtn.textContent = 'Guardar cambios';
         document.getElementById('planningRaceName').value = plan.raceName || '';
         weeksInput.value = String(plan.weeks || 1);
-        daysPerWeekInput.value = String(plan.daysPerWeek || (plan.schedule?.[0]?.length || 1));
+        setDaysFieldVisible(!isWorkoutPlan(plan));
+        if (daysPerWeekInput) daysPerWeekInput.value = String(plan.daysPerWeek || (plan.schedule?.[0]?.length || 1));
         if (startInput) startInput.value = plan.startDate || today;
         if (raceInput) raceInput.value = plan.raceDate || today;
         if (distanceInput) distanceInput.value = plan.raceDistanceKm === null || plan.raceDistanceKm === undefined ? '' : String(plan.raceDistanceKm);
@@ -4889,13 +5084,16 @@ function setupPlanningSection() {
     const rerenderPreserving = () => {
         const prev = readScheduleFromGrid();
         const { W, D } = currentDims();
-        // Intentar preservar el máximo solapamiento; para celdas nuevas, 0/entrenamiento
-        const next = Array.from({ length: W }, (_, wi) =>
-            Array.from({ length: D }, (_, di) =>
-                prev?.[wi]?.[di]
-                    ? { plannedKm: Number(prev[wi][di].plannedKm) || 0, type: normalizePlanningSessionType(prev[wi][di].type) }
-                    : { plannedKm: 0, type: 'entrenamiento' }
-            )
+        const workout = planningFormDayFormat === 'workout';
+        const counts = workout ? readWeekCounts(W) : Array.from({ length: W }, () => D);
+        const next = counts.map((count, wi) =>
+            Array.from({ length: count }, (_, di) => {
+                const cell = prev?.[wi]?.[di];
+                if (cell) return workout ? normalizeWorkoutCell(cell) : { plannedKm: Number(cell.plannedKm) || 0, type: normalizePlanningSessionType(cell.type) };
+                return workout
+                    ? { type: 'rodaje-suave', plannedKm: 0, plannedElevation: 0 }
+                    : { plannedKm: 0, type: 'entrenamiento' };
+            })
         );
         renderScheduleGrid(W, D, next);
     };
@@ -4912,15 +5110,20 @@ function setupPlanningSection() {
     generateBtn.addEventListener('click', () => {
         const { W, D } = currentDims();
         const dist = distanceInput?.value || null;
-        const base = generateBaseSchedule(W, D, dist);
-        renderScheduleGrid(W, D, base);
+        const workout = planningFormDayFormat === 'workout';
+        const base = generateBaseSchedule(W, workout ? 3 : D, dist, workout ? 'workout' : null);
+        renderScheduleGrid(W, workout ? 3 : D, base);
     });
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const raceName = (document.getElementById('planningRaceName')?.value || '').trim();
         const weeks = Number(document.getElementById('planningWeeks')?.value || '');
-        const daysPerWeek = Number(document.getElementById('planningDaysPerWeek')?.value || '');
+        const workoutForm = planningFormDayFormat === 'workout';
+        const scheduleForDays = workoutForm ? readScheduleFromGrid() : null;
+        const daysPerWeek = workoutForm
+            ? Math.max(...scheduleForDays.map(row => row.length))
+            : Number(document.getElementById('planningDaysPerWeek')?.value || '');
         const startDate = (document.getElementById('planningStartDate')?.value || '').trim();
         const raceDate = (document.getElementById('planningRaceDate')?.value || '').trim();
         const raceDistanceKmRaw = (document.getElementById('planningRaceDistanceKm')?.value || '').trim();
@@ -4939,14 +5142,19 @@ function setupPlanningSection() {
         const race = new Date(raceDate + 'T00:00:00');
         if (race < start) return alert('El día de la carrera no puede ser anterior al comienzo del entrenamiento.');
 
-        const schedule = readScheduleFromGrid();
+        const schedule = scheduleForDays || readScheduleFromGrid();
         // Validación mínima: km no negativos y tipos válidos
         for (let w = 0; w < weeks; w++) {
-            for (let d = 0; d < daysPerWeek; d++) {
+            const dayCount = workoutForm ? schedule[w].length : daysPerWeek;
+            for (let d = 0; d < dayCount; d++) {
                 const cell = schedule?.[w]?.[d];
                 if (!cell) return alert('Plan por semanas inválido.');
                 const km = Number(cell.plannedKm);
                 if (!Number.isFinite(km) || km < 0) return alert('Hay kilómetros inválidos (usa valores >= 0).');
+                if (planningFormDayFormat === 'workout' && cell.type !== 'series') {
+                    const elev = Number(cell.plannedElevation);
+                    if (!Number.isFinite(elev) || elev < 0) return alert('Hay desniveles inválidos (usa valores >= 0).');
+                }
             }
         }
 
@@ -4961,10 +5169,11 @@ function setupPlanningSection() {
             if (!m) return;
             const wk = Number(m[1]);
             const dy = Number(m[2]);
-            if (wk > weeks || dy > daysPerWeek) delete assignments[k];
+            const weekDays = workoutForm ? (schedule[wk - 1]?.length || 0) : daysPerWeek;
+            if (wk > weeks || dy > weekDays) delete assignments[k];
         });
 
-        const plan = normalizePlanningPlan({
+        const planPayload = {
             id,
             raceName,
             weeks,
@@ -4974,7 +5183,9 @@ function setupPlanningSection() {
             raceDistanceKm: raceDistanceKm === null ? null : raceDistanceKm,
             schedule,
             assignments
-        });
+        };
+        if (planningFormDayFormat === 'workout') planPayload.dayFormat = 'workout';
+        const plan = normalizePlanningPlan(planPayload);
         if (!plan) return alert('No se pudo crear la planificación (datos inválidos).');
 
         if (planningEditingPlanId && existing) {
@@ -5175,7 +5386,7 @@ function renderPlanning() {
 
     const start = new Date(plan.startDate + 'T00:00:00');
     const race = new Date(plan.raceDate + 'T00:00:00');
-    const schedule = normalizePlanningSchedule(plan.schedule, plan.weeks, plan.daysPerWeek) || generateBaseSchedule(plan.weeks, plan.daysPerWeek, plan.raceDistanceKm);
+    const schedule = normalizePlanningSchedule(plan.schedule, plan.weeks, plan.daysPerWeek, plan.dayFormat) || generateBaseSchedule(plan.weeks, plan.daysPerWeek, plan.raceDistanceKm, plan.dayFormat);
     const weeks = Array.from({ length: plan.weeks }, (_, idx) => {
         const weekIndex = idx + 1;
         const weekStart = addDays(start, idx * 7);
@@ -5199,16 +5410,14 @@ function renderPlanning() {
 
     let plannedCount = 0;      // nº de días planificados (entrenamiento/series/carrera dentro de la semana)
     let doneCount = 0;         // nº de días con sesión asignada
-    let plannedKmTotal = 0;    // suma de km planificados (solo días con km)
     let actualKmTotal = 0;     // suma de km hechos (sesiones asignadas)
     let actualElevUpTotal = 0; // desnivel positivo acumulado (sesiones asignadas)
     let actualElevDownTotal = 0; // desnivel negativo acumulado (sesiones asignadas)
 
     weeks.forEach(w => {
-        for (let dayIdx = 0; dayIdx < plan.daysPerWeek; dayIdx++) {
-            const t = schedule[w.weekIndex - 1]?.[dayIdx] || { plannedKm: 0, type: 'entrenamiento' };
+        const dayCount = planningWeekDayCount(plan, schedule, w.weekIndex - 1);
+        for (let dayIdx = 0; dayIdx < dayCount; dayIdx++) {
             plannedCount++;
-            plannedKmTotal += Number(t.plannedKm) || 0;
             const key = planningKey(w.weekIndex, dayIdx + 1);
             const sid = Number(assignments[key]);
             if (sid && sessionById.has(sid)) {
@@ -5228,7 +5437,8 @@ function renderPlanning() {
     // Realizado por semana (km) para la gráfica
     const actualKmByWeek = Array.from({ length: plan.weeks }, () => 0);
     weeks.forEach(w => {
-        for (let dayIdx = 0; dayIdx < plan.daysPerWeek; dayIdx++) {
+        const dayCount = planningWeekDayCount(plan, schedule, w.weekIndex - 1);
+        for (let dayIdx = 0; dayIdx < dayCount; dayIdx++) {
             const key = planningKey(w.weekIndex, dayIdx + 1);
             const sid = Number(assignments[key]);
             if (sid && sessionById.has(sid)) {
@@ -5251,10 +5461,6 @@ function renderPlanning() {
             <div class="planning-kpi">
                 <div class="planning-kpi-value">${escapeHtml(String(doneCount))}/${escapeHtml(String(plannedCount))}</div>
                 <div class="planning-kpi-label">Sesiones</div>
-            </div>
-            <div class="planning-kpi">
-                <div class="planning-kpi-value">${escapeHtml(plannedKmTotal.toFixed(1))} km</div>
-                <div class="planning-kpi-label">Plan (aprox.)</div>
             </div>
             <div class="planning-kpi">
                 <div class="planning-kpi-value">${escapeHtml(actualKmTotal.toFixed(1))} km</div>
@@ -5293,7 +5499,7 @@ function renderPlanning() {
         let weekPlannedKm = 0;
         let weekActualKm = 0;
 
-        const sessionsHtml = Array.from({ length: plan.daysPerWeek }, (_, di) => {
+        const sessionsHtml = Array.from({ length: planningWeekDayCount(plan, schedule, w.weekIndex - 1) }, (_, di) => {
             const t = schedule[w.weekIndex - 1]?.[di] || { plannedKm: 0, type: 'entrenamiento' };
             const key = planningKey(w.weekIndex, di + 1);
             const assignedId = Number(assignments[key]) || null;
@@ -5311,6 +5517,9 @@ function renderPlanning() {
                 : (isToday ? 'planning-status--today' : (overdue ? 'planning-status--missed' : 'planning-status--planned'));
 
             const plannedKm = Number(t.plannedKm) || 0;
+            const plannedElev = Number(t.plannedElevation) || 0;
+            const workout = isWorkoutPlan(plan);
+            const seriesNote = workout && t.type === 'series' ? String(t.note || '').trim() : '';
             const actualKm = assignedSession ? (Number(assignedSession.distance) || 0) : 0;
             const timeText = assignedSession ? getSessionTimeDisplay(assignedSession) : '';
             const paceText = assignedSession ? getSessionPaceText(assignedSession) : '';
@@ -5339,8 +5548,11 @@ function renderPlanning() {
                         <div class="planning-status ${statusClass}">${escapeHtml(statusText)}</div>
                     </div>
                     <div class="planning-session-chips">
-                        <span class="planning-chip planning-chip-type">${escapeHtml(t.type)}</span>
-                        <span class="planning-chip planning-chip-plan">Plan ${escapeHtml(plannedKm.toFixed(1))} km</span>
+                        <span class="planning-chip planning-chip-type">${escapeHtml(planningTypeLabel(t.type))}</span>
+                        ${workout && t.type === 'series'
+                            ? (seriesNote ? `<span class="planning-chip planning-chip-plan">${escapeHtml(seriesNote)}</span>` : '')
+                            : `<span class="planning-chip planning-chip-plan">Plan ${escapeHtml(plannedKm.toFixed(1))} km</span>`}
+                        ${workout && t.type !== 'series' ? `<span class="planning-chip planning-chip-elev">+${escapeHtml(String(Math.round(plannedElev)))} m</span>` : ''}
                         ${assignedSession ? `<span class="planning-chip planning-chip-real">Real ${escapeHtml(actualKm.toFixed(2))} km</span>` : ''}
                         ${assignedSession && timeText ? `<span class="planning-chip planning-chip-time">${escapeHtml(timeText)}</span>` : ''}
                         ${assignedSession && paceText ? `<span class="planning-chip planning-chip-pace">${escapeHtml(paceText)}</span>` : ''}
@@ -5428,18 +5640,25 @@ function renderPlanning() {
         return Number((((r - p) / p) * 100).toFixed(1));
     });
 
-    const daysPerWeek = plan.daysPerWeek || 1;
-    const tableHeaderCells = Array.from({ length: daysPerWeek }, (_, i) => `<th scope="col">Día ${i + 1}</th>`).join('');
+    const maxPlanDays = Math.max(...schedule.map((_, index) => planningWeekDayCount(plan, schedule, index)));
+    const tableHeaderCells = Array.from({ length: maxPlanDays }, (_, i) => `<th scope="col">Día ${i + 1}</th>`).join('');
     const tableRows = Array.from({ length: plan.weeks }, (_, idx) => {
         const row = schedule[idx] || [];
-        const cells = Array.from({ length: daysPerWeek }, (_, d) => {
-            const km = (row[d] && Number(row[d].plannedKm)) || 0;
-            return `<td>${km.toFixed(1)}</td>`;
+        const dayCount = planningWeekDayCount(plan, schedule, idx);
+        const cells = Array.from({ length: maxPlanDays }, (_, d) => {
+            if (d >= dayCount) return '<td class="planning-table-empty">—</td>';
+            const cell = row[d] || {};
+            const typeLabel = `<div class="planning-table-type">${escapeHtml(planningTypeLabel(cell.type))}</div>`;
+            if (isWorkoutPlan(plan) && cell.type === 'series') {
+                const note = String(cell.note || '').trim();
+                return `<td>${typeLabel}${note ? `<div class="planning-table-note">${escapeHtml(note)}</div>` : ''}</td>`;
+            }
+            const km = Number(cell.plannedKm) || 0;
+            const elev = isWorkoutPlan(plan) ? Math.round(Number(cell.plannedElevation) || 0) : 0;
+            return `<td>${typeLabel}<div class="planning-table-km">${km.toFixed(1)} <span class="planning-table-km-unit">km</span></div>${isWorkoutPlan(plan) ? `<div class="planning-table-elev">+${elev} m</div>` : ''}</td>`;
         }).join('');
-        const total = (schedule[idx] || []).reduce((s, c) => s + (Number(c?.plannedKm) || 0), 0);
-        return `<tr><td>${idx + 1}</td>${cells}<td class="planning-table-total">${total.toFixed(1)}</td></tr>`;
+        return `<tr><td>${idx + 1}</td>${cells}</tr>`;
     }).join('');
-    const grandTotal = schedule.reduce((sum, row) => sum + (row || []).reduce((s, c) => s + (Number(c?.plannedKm) || 0), 0), 0);
     const tableHtml = `
         <div id="planningBlockTabla" class="planning-block planning-block-tabla" style="display: none;">
             <div class="planning-km-table-wrap">
@@ -5448,28 +5667,23 @@ function renderPlanning() {
                     <tr>
                         <th scope="col">Sem.</th>
                         ${tableHeaderCells}
-                        <th scope="col">Total</th>
                     </tr>
                 </thead>
                 <tbody>${tableRows}</tbody>
-                <tfoot>
-                    <tr class="planning-table-grand-total">
-                        <td colspan="${daysPerWeek + 1}">Total planificación</td>
-                        <td class="planning-table-grand-total-value">${grandTotal.toFixed(1)}</td>
-                    </tr>
-                </tfoot>
             </table>
             </div>
         </div>`;
 
-    const realHeaderCells = Array.from({ length: daysPerWeek }, (_, i) => `<th scope="col">Día ${i + 1}</th>`).join('');
+    const realHeaderCells = Array.from({ length: maxPlanDays }, (_, i) => `<th scope="col">Día ${i + 1}</th>`).join('');
     const realRows = weeks.map(w => {
         let weekKm = 0;
         let weekSessions = 0;
         let weekMinutes = 0;
         let weekUp = 0;
         let weekDown = 0;
-        const dayCells = Array.from({ length: plan.daysPerWeek }, (_, di) => {
+        const realDayCount = planningWeekDayCount(plan, schedule, w.weekIndex - 1);
+        const dayCells = Array.from({ length: maxPlanDays }, (_, di) => {
+            if (di >= realDayCount) return '<td class="planning-real-empty">—</td>';
             const key = planningKey(w.weekIndex, di + 1);
             const sid = Number(assignments[key]) || null;
             const s = sid ? sessionById.get(sid) : null;
@@ -5571,7 +5785,10 @@ function renderPlanning() {
     container.innerHTML = `
         <div class="planning-selected-bar">
             <div class="planning-selected-title">${escapeHtml(plan.raceName)}</div>
-            <div class="planning-selected-meta">${escapeHtml(startLabel)} → ${escapeHtml(raceLabel)} · ${escapeHtml(String(plan.weeks))} semanas · ${escapeHtml(String(plan.daysPerWeek))} días/sem.${plan.raceDistanceKm ? ` · ${escapeHtml(String(plan.raceDistanceKm))} km` : ''}</div>
+            <div class="planning-selected-meta">${escapeHtml(startLabel)} → ${escapeHtml(raceLabel)} · ${escapeHtml(String(plan.weeks))} semanas${(() => {
+                const counts = schedule.map((_, index) => planningWeekDayCount(plan, schedule, index));
+                return counts.every(count => count === counts[0]) ? ` · ${escapeHtml(String(counts[0]))} días/sem.` : '';
+            })()}${plan.raceDistanceKm ? ` · ${escapeHtml(String(plan.raceDistanceKm))} km` : ''}</div>
             <div class="planning-view-toggles">
                 <button type="button" class="btn btn-secondary btn-small planning-toggle-btn" data-block="resumen" aria-pressed="false">Resumen</button>
                 <button type="button" class="btn btn-secondary btn-small planning-toggle-btn" data-block="grafica" aria-pressed="false">Gráfica</button>
