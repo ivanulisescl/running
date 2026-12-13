@@ -1,7 +1,7 @@
 {
   "app": "RunMetrics",
-  "version": "1.3.65",
-  "exportedAt": "2026-12-11T11:15:10.844Z",
+  "version": "1.3.66",
+  "exportedAt": "2026-12-13T12:35:27.372Z",
   "sessions": [
     {
       "date": "2026-02-04",
@@ -5462,6 +5462,20 @@
       "elevationLoss": 15,
       "equipo": "Brooks Glycerine 23 Azules",
       "createdAt": "2026-12-10T18:39:55.878Z"
+    },
+    {
+      "id": 1797158999667,
+      "date": "2026-12-13",
+      "distance": 10.15,
+      "time": "01:03:09",
+      "timeInMinutes": 63.15,
+      "type": "carrera",
+      "localizacion": "Villaviciosa",
+      "notes": "",
+      "elevationGain": 480,
+      "elevationLoss": 480,
+      "equipo": "Brooks Ghost Trail",
+      "createdAt": "2026-12-13T10:49:59.667Z"
     }
   ],
   "carreras": [
@@ -5628,6 +5642,14 @@
         "03.jpg",
         "04.jpg"
       ]
+    },
+    {
+      "id": "1797158999667",
+      "numParticipantes": 298,
+      "puestoGeneral": 66,
+      "categoria": "Veterano B",
+      "participantesCategoria": 19,
+      "puestoCategoria": 7
     }
   ],
   "records": [
@@ -6621,7 +6643,8 @@
           "W3D2": 1796325219369,
           "W3D3": 1796482456181,
           "W4D1": 1796731667307,
-          "W4D2": 1796927995878
+          "W4D2": 1796927995878,
+          "W4D3": 1797158999667
         }
       },
       {
@@ -6769,7 +6792,7 @@
         "dayFormat": "workout"
       }
     ],
-    "selectedPlanId": 1796987702768
+    "selectedPlanId": 1793870499101
   },
   "equipment": [
     {
@@ -6820,7 +6843,7 @@
       "estado": "Activo",
       "desde": "2026-09-19",
       "limiteKm": 800,
-      "numActividades": 7
+      "numActividades": 8
     }
   ],
   "weight": [
