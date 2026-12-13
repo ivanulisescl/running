@@ -1,7 +1,7 @@
 {
   "app": "RunMetrics",
   "version": "1.3.66",
-  "exportedAt": "2026-12-13T12:38:48.101Z",
+  "exportedAt": "2026-12-13T12:39:03.130Z",
   "sessions": [
     {
       "date": "2026-02-04",
@@ -5653,7 +5653,8 @@
       "photos": [
         "01.jpg",
         "02.mp4",
-        "03.mp4"
+        "03.mp4",
+        "04.jpg"
       ]
     }
   ],
